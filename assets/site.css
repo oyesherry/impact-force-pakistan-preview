@@ -1105,3 +1105,9 @@ html.curtain-entry .logo-stack .lp{animation:blade-curtain-out .36s var(--ease) 
 .brand>.logo-stack{animation:brand-glow 2.9s ease-in-out 1s infinite alternate}
 .brand>.logo-stack.spin{animation:brand-glow 2.9s ease-in-out infinite alternate,logo-hop .62s var(--ease)}
 @media(prefers-reduced-motion:reduce){.brand>.logo-stack,.brand>.logo-stack.spin{animation:none!important}}
+
+/* hero meta row: kicker left, partner logo lockup right on one line
+   (the hub/university text kicker was removed, the logos say it) */
+.hero-meta{justify-content:space-between}
+.hero-meta .hero-lockup{flex-basis:auto;margin-top:0;margin-left:auto}
+@media(max-width:640px){.hero-meta .hero-lockup{flex-basis:100%;margin-left:0}}
