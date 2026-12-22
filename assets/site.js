@@ -241,18 +241,113 @@ else swap();window.addEventListener("load",swap);})();
    curtain.addEventListener("pointerleave",function(){ curtain.style.setProperty("--ctx","0"); curtain.style.setProperty("--cty","0"); });
    curtain.addEventListener("click",function(){ if(leaving&&destHref)goNow(); else document.documentElement.classList.remove("curtain-entry"); });
  }
- /* event highlights: tap the poster/play button to play; if the video file
-    is unavailable (text-only GitHub copy) keep the poster and say so */
+ /* event highlights: tap the poster/play button to play. On the main site
+    the normal mp4 file plays and nothing else downloads. Where that file
+    is missing (the text-only GitHub copy) the same video is embedded as
+    base64 text chunks (hl-vid-*.js), loaded lazily when the section nears
+    the viewport and played from a Blob, so it plays there too. */
  Array.prototype.forEach.call(document.querySelectorAll(".hl-video"),function(v){
    var wrap=v.closest?v.closest(".hl-frame"):null, btn=wrap?wrap.querySelector(".hl-play"):null, note=wrap?wrap.querySelector(".hl-fallback"):null;
-   function unavailable(){ if(btn)btn.hidden=true; if(note)note.hidden=false; if(wrap)wrap.classList.add("hl-unavailable"); }
-   if(!v.querySelector("source")&&!v.getAttribute("src"))unavailable();
-   v.addEventListener("error",unavailable,true);
-   var s=v.querySelector("source"); if(s)s.addEventListener("error",unavailable);
-   if(btn)btn.addEventListener("click",function(){ var p=v.play(); if(p&&p.catch)p.catch(unavailable); });
-   v.addEventListener("play",function(){ if(btn)btn.hidden=true; });
-   v.addEventListener("pause",function(){ if(btn&&!v.ended)btn.hidden=false; });
+   var srcEl=v.querySelector("source"), fileSrc=srcEl?srcEl.getAttribute("src"):v.getAttribute("src");
+   var chunkCount=parseInt(v.getAttribute("data-vid-chunks")||"0",10), chunkBase=v.getAttribute("data-vid-base")||"";
+   var fileState="unknown", embState="none", wantPlay=false, probed=false;
+   /* fileState: unknown|ok|missing ; embState: none|loading|ready|failed */
+   function setLoading(on){
+     if(!btn)return;
+     btn.classList.toggle("hl-loading",!!on);
+     btn.setAttribute("aria-label",on?"Loading the event highlights video":"Play the event highlights video");
+   }
+   function unavailable(){
+     embState="failed"; setLoading(false);
+     if(btn)btn.hidden=false;
+     if(note)note.hidden=false;
+     if(wrap)wrap.classList.add("hl-unavailable");
+   }
+   function playNow(){
+     var p;
+     try{p=v.play()}catch(e){p=null}
+     if(p&&p.catch)p.catch(function(){
+       if(embState==="ready"){ setLoading(false); if(btn)btn.hidden=false; }
+       else if(fileState!=="ok")fileMissing();
+     });
+   }
+   function loadEmbedded(){
+     if(embState==="loading"||embState==="ready")return;
+     if(!chunkCount||!chunkBase){unavailable();return}
+     embState="loading";
+     if(note)note.hidden=true;
+     if(wrap)wrap.classList.remove("hl-unavailable");
+     if(wantPlay){setLoading(true); if(btn)btn.hidden=false;}
+     window.__hlVid=[];
+     var done=0,failed=false;
+     function finish(){
+       if(failed)return;
+       try{
+         var parts=window.__hlVid||[],i,j;
+         for(i=0;i<chunkCount;i++){if(!parts[i])throw new Error("missing chunk")}
+         var b64=parts.join(""); window.__hlVid=null;
+         var bytes=new Uint8Array(Math.floor(b64.length*3/4)),pos=0,CH=65536;
+         for(i=0;i<b64.length;i+=CH){
+           var s=atob(b64.slice(i,i+CH));
+           for(j=0;j<s.length;j++)bytes[pos++]=s.charCodeAt(j);
+         }
+         if(pos<bytes.length)bytes=bytes.subarray(0,pos);
+         if(srcEl)srcEl.remove();
+         v.src=URL.createObjectURL(new Blob([bytes],{type:"video/mp4"}));
+         v.load();
+         embState="ready"; setLoading(false);
+         if(wantPlay)playNow();
+       }catch(e){unavailable()}
+     }
+     for(var i=0;i<chunkCount;i++)(function(i){
+       var s=document.createElement("script");
+       s.src=chunkBase+i+".js?v=live2"; s.async=true;
+       s.onload=function(){if(++done===chunkCount)finish()};
+       s.onerror=function(){if(!failed){failed=true;unavailable()}};
+       document.head.appendChild(s);
+     })(i);
+   }
+   function fileMissing(){
+     if(fileState==="ok"||embState==="ready")return;
+     fileState="missing";
+     loadEmbedded();
+   }
+   function probe(){
+     if(probed)return;
+     if(!fileSrc){probed=true; fileMissing(); return}
+     if(!window.fetch)return;
+     probed=true;
+     try{
+       fetch(fileSrc,{method:"HEAD"}).then(function(r){
+         if(r.ok)fileState="ok";
+         else if(r.status===404||r.status===410)fileMissing();
+       }).catch(function(){});
+     }catch(e){}
+   }
+   function requestPlay(){
+     wantPlay=true;
+     if(embState==="ready"){playNow();return}
+     if(embState==="loading"){setLoading(true); if(btn)btn.hidden=false; return}
+     if(embState==="failed"){embState="none"; loadEmbedded(); return}
+     if(fileState==="missing"||!fileSrc){loadEmbedded(); return}
+     probe();
+     playNow();
+   }
+   if(btn)btn.addEventListener("click",requestPlay);
+   v.addEventListener("click",function(){ if(v.paused&&embState!=="ready")requestPlay(); });
+   if(srcEl)srcEl.addEventListener("error",function(){ if(fileState!=="ok")fileMissing(); });
+   v.addEventListener("error",function(){ if(embState!=="ready"&&fileState!=="ok"&&(v.networkState===3||v.error))fileMissing(); },true);
+   v.addEventListener("playing",function(){ setLoading(false); if(btn)btn.hidden=true; });
+   v.addEventListener("pause",function(){ if(btn&&!v.ended&&embState!=="loading")btn.hidden=false; });
    v.addEventListener("ended",function(){ if(btn)btn.hidden=false; });
+   /* check for the file (and warm the embedded copy if it is missing)
+      only once the highlights section is about to be seen */
+   if(wrap&&"IntersectionObserver" in window){
+     var io=new IntersectionObserver(function(es){
+       for(var i=0;i<es.length;i++)if(es[i].isIntersecting){probe(); io.disconnect(); break}
+     },{rootMargin:"600px 0px"});
+     io.observe(wrap);
+   }
  });
   /* warm the destination document on hover/focus/touch-start so the page
      is already here when the curtain reaches the 430ms swap point */
