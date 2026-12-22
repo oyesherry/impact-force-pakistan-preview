@@ -8,11 +8,11 @@
   var D={
     "Executive":{d:"The president, vice presidents and general secretary set direction and keep every department aligned.",l:["President: Muhammad Dilshad","VPs: Maham Arshad, Shaharyar","General Secretary: Abeera Azhar"],hide:true},
     "Volunteer Management":{d:"Oversees all the other departments, and recruits, coordinates and supports the volunteers behind each initiative.",l:["Head: Ayan Ali"]},
+    "Media":{d:"Looks after our media presence, visuals and creative output.",l:["Head: Innayah Azam"]},
     "Marketing":{d:"Promotes our initiatives, grows our audience and keeps the message consistent.",l:["Head: Haseeb Tariq","Co Heads: Ahmed Amir, Hafsa Fakher"]},
     "Operations":{d:"Plans and runs events and daily activity so everything happens on time.",l:["Head: Hashim Rasool","Co Head: Aliza Noor"]},
     "Partnerships":{d:"Builds and keeps collaborations with organizations and partners.",l:["Head: Muhammad Hamza"]},
     "Documentation":{d:"Keeps accurate records, reports and event documentation.",l:["Head: Khola Nadeem","Co Head: Zoya Khokhar"]},
-    "Media":{d:"Looks after our media presence, visuals and creative output.",l:["Head: Innayah Azam"]},
     "Decor":{d:"Plans how stages and event spaces are styled and coordinates setup with the team.",l:["Head: Asra Saif"]},
     "Registration":{d:"Coordinates signups, attendee lists and check in on event day.",l:["Head: Hafsa Sheraz"]}
   };
@@ -22,6 +22,7 @@
     {n:"Shaharyar",r:"Vice President",dep:"Executive",tree:1,img:"vp-shaharyar.jpg",t:"Drives execution, delivery and growth across campus.",b:"Shaharyar gets initiatives delivered, coordinating event execution, supporting partnerships, and pushing Impact Force Pakistan\u2019s growth across campus."},
     {n:"Abeera Azhar",r:"General Secretary",dep:"Executive",tree:1,t:"Keeps coordination, records and communication aligned.",b:"Abeera keeps the team coordinated and organized, managing communication so every initiative runs smoothly and is properly recorded."},
     {n:"Ayan Ali",r:"Head",dep:"Volunteer Management",tree:1,t:"Oversees all departments and the volunteer team.",b:"Ayan oversees all other departments and leads volunteer recruitment and coordination, with experience as a team lead at multiple events."},
+    {n:"Innayah Azam",r:"Head",dep:"Media",tree:1,t:"Leads media presence, visuals and creative output.",b:"Innayah leads Media, looking after the team\u2019s media presence, visuals and creative output with a focus on positive results."},
     {n:"Haseeb Tariq",r:"Head",dep:"Marketing",tree:1,t:"Leads promotion, audience growth and messaging.",b:"Haseeb leads Marketing, bringing six months of experience as a Marketing Team Lead at a company based in the USA to growing the audience and keeping messaging consistent."},
     {n:"Ahmed Amir",r:"Co Head",dep:"Marketing",tree:1,t:"Supports campaigns, content and outreach.",b:"Ahmed supports Marketing campaigns and outreach, having led multiple events in school and college and been associated with The Innovation Hub for almost a year."},
     {n:"Hafsa Fakher",r:"Co Head",dep:"Marketing",tree:1,t:"Supports campaigns, content and outreach.",b:"Hafsa supports Marketing campaigns and outreach, helping promote initiatives and keep the team\u2019s message consistent across every channel."},
@@ -30,7 +31,6 @@
     {n:"Muhammad Hamza",r:"Head",dep:"Partnerships",tree:1,t:"Builds collaborations with organizations and partners.",b:"Muhammad leads Partnerships, building strong collaborations with organizations and partners, with experience in event management and team coordination."},
     {n:"Khola Nadeem",r:"Head",dep:"Documentation",tree:1,t:"Keeps records, reports and documentation accurate.",b:"Khola leads Documentation, keeping accurate records, reports and event documentation so every initiative is properly recorded."},
     {n:"Zoya Khokhar",r:"Co Head",dep:"Documentation",tree:1,t:"Supports records, reports and documentation.",b:"Zoya supports Documentation with skills in organization and team coordination, focused on maintaining accurate records and reports."},
-    {n:"Innayah Azam",r:"Head",dep:"Media",tree:1,t:"Leads media presence, visuals and creative output.",b:"Innayah leads Media, looking after the team\u2019s media presence, visuals and creative output with a focus on positive results."},
     {n:"Asra Saif",r:"Head",dep:"Decor",tree:1,t:"Styles stages and event spaces.",b:"Asra leads Decor, planning how stages and event spaces are styled and coordinating setup with the team."},
     {n:"Hafsa Sheraz",r:"Head",dep:"Registration",tree:1,t:"Coordinates signups, lists and check in.",b:"Hafsa leads Registration, coordinating signups, attendee lists and check in on event day."}
   ];
@@ -218,7 +218,7 @@
   });
   document.addEventListener("click",function(e){
     try{
-      if(reduce||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       var a=e.target&&e.target.closest?e.target.closest("a[data-page-link]"):null;
       if(!a||a.target==="_blank")return;
       var href=a.href;if(!href)return; /* absolute URL, resolved by the browser */
@@ -231,13 +231,13 @@
       leaving=true;
       if(typeof setMenu==="function")setMenu(false);
       if(cname)cname.textContent=names[a.getAttribute("data-page")]||"";
-      try{sessionStorage.setItem("ifp-curtain","1")}catch(err){}
+      try{sessionStorage.setItem("ifp-curtain","1")}catch(err){}try{window.name="ifp-curtain"}catch(err){}
       if(curtain)curtain.classList.add("leaving");
-      /* navigate at the published site's 430ms swap point, always */
-      setTimeout(function(){window.location.assign(href)},430);
+      /* navigate once the curtain has fully covered (450ms sweep + hold) */
+      setTimeout(function(){window.location.assign(href)},560);
       /* invisible failsafe only if navigation was blocked outright;
          never re-assign (that restarted slow loads mid-switch) */
-      setTimeout(function(){if(curtain)curtain.classList.remove("leaving");leaving=false},2600);
+      setTimeout(function(){if(curtain)curtain.classList.remove("leaving");leaving=false},3000);
     }catch(err){
       /* never strand a click: fall through to plain navigation */
       try{var t=e.target&&e.target.closest?e.target.closest("a[data-page-link]"):null;
@@ -245,8 +245,9 @@
     }
   });
   /* back/forward-cache restore: curtain/menu reset, content visible */
-  setTimeout(function(){document.documentElement.classList.remove("curtain-entry")},500);
+  setTimeout(function(){document.documentElement.classList.remove("curtain-entry")},950);
   window.addEventListener("pageshow",function(e){
+    if(!e.persisted)return; /* initial load: let the curtain-out finish */
     leaving=false;
     if(curtain)curtain.classList.remove("leaving");
     document.documentElement.classList.remove("curtain-entry");
@@ -507,28 +508,10 @@
   var ASSET=(function(){try{var s=document.currentScript&&document.currentScript.src;
     if(s)return s.replace(/site\.js(?:\?.*)?$/,"")}catch(e){}return "assets/"})();
 
-  /* layered logo stacks: header, footer and curtain symbols become five
-     clipped blade pieces so they can sweep in, fan on hover and spin */
-  function logoStack(img){
-    var stack=document.createElement("span");
-    stack.className="logo-stack";stack.setAttribute("aria-hidden","true");
-    ["lp lp-base","lp lp0","lp lp1","lp lp2","lp lp3","lp lp-dot"].forEach(function(cls){
-      var piece=document.createElement("img");
-      piece.className=cls;piece.src=img.src;piece.alt="";
-      /* GitHub copy: the real picture comes from img[data-img] in
-         images.css and src is a 1px placeholder, so copy data-img too
-         or every blade piece renders invisible */
-      var di=img.getAttribute("data-img");
-      if(di)piece.setAttribute("data-img",di);
-      piece.decoding="async";stack.appendChild(piece);
-    });
-    img.parentNode.replaceChild(stack,img);
-    return stack;
-  }
-  var stacks=[];
-  Array.prototype.forEach.call(document.querySelectorAll(".brand>img,.curtain .csym"),function(img){
-    stacks.push(logoStack(img));
-  });
+  /* logo symbol is inline SVG in the HTML (header, footer, curtain),
+     so it renders with no image request and no placeholder swap;
+     the blade paths animate from CSS, JS only adds tilt and spin */
+  var stacks=Array.prototype.slice.call(document.querySelectorAll(".logo-stack"));
   if(fine&&!reduce){
     Array.prototype.forEach.call(document.querySelectorAll(".brand"),function(brand){
       var stack=brand.querySelector(".logo-stack");
@@ -558,13 +541,8 @@
   var backTop=document.createElement("button");
   backTop.type="button";backTop.className="back-top";
   backTop.setAttribute("aria-label","Back to top");
-  var btImg=document.createElement("img");
-  if(document.querySelector('img[data-img="logo-symbol"]')){
-    btImg.src="data:image/gif;base64,R0lGODlhAQABAAAAACw=";
-    btImg.setAttribute("data-img","logo-symbol");
-  }else btImg.src=ASSET+"logo-symbol.png?v=4";
-  btImg.alt="";btImg.decoding="async";
-  backTop.appendChild(btImg);document.body.appendChild(backTop);
+  var brandSym=document.querySelector(".brand-sym");
+  if(brandSym){var btSvg=brandSym.cloneNode(true);btSvg.removeAttribute("class");backTop.appendChild(btSvg)}document.body.appendChild(backTop);
   backTop.addEventListener("click",function(){
     window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
   });

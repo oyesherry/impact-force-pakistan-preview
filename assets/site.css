@@ -417,7 +417,7 @@ footer nav a:hover{color:var(--on-ink)}
   body{background:#fff;color:#000}
 }
 
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv,.dn,.v,.card{opacity:1!important;transform:none!important}.curtain{display:none!important}.dgrid::before{transform:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.rv,.dn,.v,.card{opacity:1!important;transform:none!important}.dgrid::before{transform:none!important}}
 
 /* unslop pass: one alignment edge, sane type scale, no orphan grids */
 .wrap{max-width:1200px;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
@@ -745,15 +745,16 @@ section.blk.band{padding-block:clamp(44px,5vw,64px)}
 .curtain small{color:#CDEEE2}
 .curtain .csym{display:block;width:clamp(64px,9vw,96px);height:auto;margin:0 auto 22px;filter:brightness(0) invert(1) drop-shadow(0 12px 30px rgba(0,0,0,.35))}
 .curtain span{font-size:clamp(32px,6vw,72px)}
-/* old WAAPI curtain values as keyframes: in 320ms / label 260ms delay 80ms */
-.curtain.leaving{animation:curtain-in .32s cubic-bezier(.7,0,.2,1) both}
+/* page-shift curtain: in 450ms fast-start ease (visible from frame one),
+   navigate at 560ms, out 500ms delay 120ms on the destination */
+.curtain.leaving{animation:curtain-in .45s cubic-bezier(.22,.85,.25,1) both}
 @keyframes curtain-in{from{transform:translateX(-101%);visibility:visible}to{transform:translateX(0);visibility:visible}}
-.curtain.leaving>span{animation:curtain-label-in .26s cubic-bezier(.2,.7,.1,1) .08s both}
+.curtain.leaving>span{animation:curtain-label-in .3s cubic-bezier(.2,.7,.1,1) .1s both}
 @keyframes curtain-label-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-/* out 380ms delay 90ms / label fade 200ms delay 60ms; ends hidden, no JS needed */
-html.curtain-entry .curtain{animation:curtain-out .38s cubic-bezier(.7,0,.2,1) .09s both}
+/* out 500ms delay 120ms / label fade 250ms delay 50ms; ends hidden, no JS needed */
+html.curtain-entry .curtain{animation:curtain-out .5s cubic-bezier(.22,.85,.25,1) .12s both}
 @keyframes curtain-out{from{transform:translateX(0);visibility:visible}to{transform:translateX(101%);visibility:hidden}}
-html.curtain-entry .curtain>span{animation:curtain-label-out .2s .06s both}
+html.curtain-entry .curtain>span{animation:curtain-label-out .25s .05s both}
 @keyframes curtain-label-out{from{opacity:1}to{opacity:0}}
 
 /* page + hero entrance */
@@ -1264,4 +1265,52 @@ html.curtain-entry .logo-stack .lp{animation:blade-curtain-out .36s var(--ease) 
   .marquee .mq-sheen{display:none}
   .mq-accent{animation:none}
   .anim .logo-stack .lp-base{animation:none}
+}
+
+/* ===== inline SVG logo (no image request, no placeholder swap) =====
+   The symbol ships as vector paths in the HTML on every page, so the
+   header, footer and curtain logos render even if an image file or a
+   cached stylesheet fails. Blade sweep, fan on hover, glow breathing
+   and the curtain sweep keep the same timings as the layered version. */
+.brand-sym{display:block;width:100%;height:100%;overflow:visible}
+.logo-stack .brand-sym .lp{clip-path:none!important;transform-box:view-box;
+  transform-origin:52px 206px;
+  transition:transform .55s cubic-bezier(.2,1.45,.3,1)}
+.logo-stack .brand-sym .lp0{--k:-5deg;--bi:0}
+.logo-stack .brand-sym .lp1{--k:-1.6deg;--bi:1}
+.logo-stack .brand-sym .lp2{--k:2deg;--bi:2}
+.logo-stack .brand-sym .lp3{--k:5.5deg;--bi:3}
+.logo-stack .brand-sym .lp-dot{--k:0deg;--bi:4;transform-origin:80px 62px}
+.brand:hover .brand-sym .lp,.brand:focus-visible .brand-sym .lp{transform:rotate(var(--k,0deg))}
+.brand:hover .brand-sym .lp-dot,.brand:focus-visible .brand-sym .lp-dot{transform:translate(-5px,-4px)}
+@keyframes blade-in-svg{from{opacity:0;transform:rotate(-20deg)}}
+@keyframes dot-pop-svg{from{opacity:0;transform:scale(.1)}}
+.anim .logo-stack .brand-sym .lp{animation:blade-in-svg .65s var(--ease) calc(.06s + var(--bi)*.09s) backwards,
+  lp-sway 3.8s ease-in-out calc(var(--bi)*.4s) infinite alternate}
+.anim .logo-stack .brand-sym .lp-dot{animation:dot-pop-svg .55s cubic-bezier(.2,1.7,.3,1) .52s backwards,
+  lp-sway 3.8s ease-in-out .8s infinite alternate}
+.curtain .brand-sym path,.curtain .brand-sym circle{fill:#fff}
+@keyframes blade-curtain-svg{from{opacity:0;transform:rotate(-22deg)}}
+.curtain.leaving .logo-stack .brand-sym .lp{animation:blade-curtain-svg .3s var(--ease) calc(var(--bi)*.035s) backwards}
+html.curtain-entry .logo-stack .brand-sym .lp{animation:blade-curtain-out .36s var(--ease) calc(.05s + var(--bi)*.03s) both}
+.back-top svg{width:30px;height:30px;display:block;overflow:visible;transition:transform .45s var(--ease);
+  filter:drop-shadow(0 2px 8px rgba(121,210,189,.6))}
+.back-top:hover svg{transform:rotate(-12deg) scale(1.12)}
+@media(prefers-reduced-motion:reduce){
+  .logo-stack .brand-sym .lp,.curtain.leaving .logo-stack .brand-sym .lp,
+  html.curtain-entry .logo-stack .brand-sym .lp{animation:none!important;transition:none}
+  .brand:hover .brand-sym .lp,.brand:hover .brand-sym .lp-dot{transform:none}
+  .back-top svg{transition:none}
+}
+/* curtain label spans start at opacity 0; the logo stack is a span too */
+.curtain .logo-stack{opacity:1}
+.curtain .logo-stack{width:clamp(76px,14vw,110px);height:clamp(76px,14vw,110px);margin:0 auto 22px}
+
+/* page-shift curtain runs even under reduced motion: it is the site's
+   requested navigation feedback; every other animation stays off */
+@media(prefers-reduced-motion:reduce){
+  .curtain.leaving{animation:curtain-in .45s cubic-bezier(.22,.85,.25,1) both!important}
+  .curtain.leaving>span{animation:curtain-label-in .3s cubic-bezier(.2,.7,.1,1) .1s both!important}
+  html.curtain-entry .curtain{animation:curtain-out .5s cubic-bezier(.22,.85,.25,1) .12s both!important}
+  html.curtain-entry .curtain>span{animation:curtain-label-out .25s .05s both!important}
 }
