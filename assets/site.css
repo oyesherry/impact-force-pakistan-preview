@@ -919,7 +919,8 @@ footer nav.foot-col{display:block;padding:0;margin:0}
    nothing can strand invisible and hover always works. Curtain timing and
    page switch animation are untouched. */
 .hub-social{margin-top:22px}
-.hub-social-label{display:block;font:600 12px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-bottom:12px}
+.hub-social-label,.chan-social b{display:block;font:600 12px/1.35 var(--head);letter-spacing:.16em;text-transform:uppercase;color:#63C1FF;background:linear-gradient(90deg,#63C1FF,#2E7CF6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px}
+@supports not ((background-clip:text) or (-webkit-background-clip:text)){.hub-social-label,.chan-social b{background:none;-webkit-text-fill-color:#63C1FF}}
 .hub-social-row{display:flex;flex-wrap:wrap;gap:10px}
 .hub-ic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;color:var(--mint);text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 18px rgba(0,0,0,.28);overflow:hidden;transition:translate .35s var(--ease),color .3s,border-color .35s,box-shadow .35s}
 .hub-social-row.lg .hub-ic{width:50px;height:50px;border-radius:16px}
