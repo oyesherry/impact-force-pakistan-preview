@@ -1,3 +1,14 @@
+/* GitHub Pages text-only bundle: the real pictures live as data URIs
+   in images.css (--img-<stem>); swap them into the placeholder <img>s.
+   Runs first in this file, before the marquee clones any logo. */
+(function(){function swap(){var cs=getComputedStyle(document.documentElement);
+document.querySelectorAll("img[data-img]").forEach(function(im){
+var v=cs.getPropertyValue("--img-"+im.getAttribute("data-img")).trim();
+var m=v.match(/url\("?(data:[^")]+)"?\)/);
+if(m&&im.getAttribute("src")!==m[1])im.src=m[1];});}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",swap);
+else swap();window.addEventListener("load",swap);})();
+
 /* Impact Force Pakistan — shared site script (multi-page rebuild). */
 (function(){
   var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
