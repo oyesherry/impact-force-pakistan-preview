@@ -1675,3 +1675,111 @@ html.curtain-entry .curtain .brand-sym .lp{animation-fill-mode:backwards}
 /* destination letters are spans inside the curtain label: undo the label
    span padding/opacity so they sit tight and stay visible after staggering */
 .curtain .cletter{opacity:1;padding:0}
+
+/* ===== curtain v2: layered wave panels, assembling symbol, masked letters =====
+   In (click, ~620ms to navigate): five teal-to-green panels with scalloped
+   wave edges sweep left to right with stagger, the symbol blades assemble
+   piece by piece over a glow burst + ring ripple, the destination name
+   rises letter by letter through masks, a sheen band crosses and sparkles
+   drift up. Out (destination page, ~580ms): panels peel back in reverse
+   order, letters mask out upward, and the symbol shrinks toward the header
+   logo position, fading as the real header logo is revealed. Click skips;
+   hard timeouts still remove the entry state, so it can never strand. */
+.curtain{background:transparent;transform:none;overflow:hidden;visibility:hidden}
+.curtain.leaving,html.curtain-entry .curtain{visibility:visible;animation:none}
+/* beat the inline head guard gradient: panels are the cover now, and the
+   container must be transparent or the peel reveals flat colour */
+html.curtain-entry .curtain{background:transparent}
+/* entry container hides itself when the peel ends, timeouts or not */
+html.curtain-entry .curtain{animation:c-curtain-hide .01s linear .62s both}
+@keyframes c-curtain-hide{to{visibility:hidden;pointer-events:none}}
+.curtain>span{position:relative;z-index:5;opacity:1;animation:none!important}
+.c-panels{position:absolute;inset:0;z-index:1;transform:translateX(calc(var(--ctx,0)*6px));transition:transform .3s ease-out}
+.c-panel{position:absolute;top:0;height:100%;width:25%;left:calc(var(--pi)*18.75%);
+  z-index:calc(5 - var(--pi));border-radius:0 24% 24% 0/0 50% 50% 0;
+  background:linear-gradient(90deg,transparent 86%,rgba(255,255,255,.14) 97%,rgba(255,255,255,.02)),
+             linear-gradient(168deg,var(--c2),var(--c1) 58%,var(--c1));
+  box-shadow:-18px 0 30px rgba(3,18,20,.32),inset -1px 0 0 rgba(255,255,255,.16)}
+.c-panel:nth-child(1){--c1:#062124;--c2:#0B3438}
+.c-panel:nth-child(2){--c1:#0A3438;--c2:#0E4A4E}
+.c-panel:nth-child(3){--c1:#0B4A4E;--c2:#0C656B}
+.c-panel:nth-child(4){--c1:#07707B;--c2:#078F95}
+.c-panel:nth-child(5){--c1:#17856E;--c2:#239D83}
+.curtain.leaving .c-panel{animation:c-panel-in .44s cubic-bezier(.22,.85,.25,1) calc(var(--pi)*.03s) backwards}
+@keyframes c-panel-in{from{transform:translateX(-108vw)}to{transform:translateX(0)}}
+html.curtain-entry .c-panel{animation:c-panel-out .42s cubic-bezier(.55,.06,.35,1) calc(.03s + (4 - var(--pi))*.03s) both}
+@keyframes c-panel-out{from{transform:translateX(0)}to{transform:translateX(-108vw);visibility:hidden}}
+.c-glow{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:radial-gradient(circle at 50% 44%,rgba(121,210,189,.34),rgba(121,210,189,.08) 34%,transparent 58%)}
+.curtain.leaving .c-glow{animation:c-glow-in .6s ease-out backwards}
+@keyframes c-glow-in{from{opacity:0;transform:scale(.82)}55%{opacity:1}to{opacity:.85;transform:scale(1)}}
+html.curtain-entry .c-glow{animation:c-glow-out .45s ease-in both}
+@keyframes c-glow-out{from{opacity:.85}to{opacity:0;transform:scale(1.12)}}
+.c-sheen{position:absolute;top:-20%;bottom:-20%;left:0;width:42%;z-index:3;pointer-events:none;
+  background:linear-gradient(100deg,transparent,rgba(217,246,236,.05) 32%,rgba(217,246,236,.20) 50%,rgba(217,246,236,.05) 68%,transparent);
+  mix-blend-mode:screen;transform:translateX(-130%) skewX(-16deg)}
+.curtain.leaving .c-sheen{animation:c-sheen-in .58s cubic-bezier(.3,.6,.2,1) .14s backwards}
+@keyframes c-sheen-in{from{transform:translateX(-130%) skewX(-16deg)}to{transform:translateX(330%) skewX(-16deg)}}
+html.curtain-entry .c-sheen{animation:c-sheen-out .52s cubic-bezier(.3,.6,.2,1) backwards}
+@keyframes c-sheen-out{from{transform:translateX(330%) skewX(-16deg)}to{transform:translateX(-130%) skewX(-16deg)}}
+.c-sparks{position:absolute;inset:0;z-index:4;pointer-events:none;
+  transform:translate(calc(var(--ctx,0)*-10px),calc(var(--cty,0)*-7px));transition:transform .3s ease-out}
+.c-sparks i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;
+  background:#D8F7EA;box-shadow:0 0 10px 2px rgba(121,210,189,.55);opacity:0}
+.curtain.leaving .c-sparks i{animation:c-spark-in .55s ease-out var(--sd) backwards}
+@keyframes c-spark-in{0%{opacity:0;transform:translateY(16px) scale(.4)}35%{opacity:.9}100%{opacity:0;transform:translateY(-22px) scale(1)}}
+html.curtain-entry .c-sparks i{animation:c-spark-out .42s ease-out calc(var(--sd)*.6) backwards}
+@keyframes c-spark-out{0%{opacity:.75;transform:translateY(0)}100%{opacity:0;transform:translateY(-26px) scale(.5)}}
+/* symbol: blades assemble, burst + rings, then shrink home on entry */
+.curtain .logo-stack{filter:none;width:clamp(84px,15vw,124px);height:clamp(84px,15vw,124px)}
+.curtain .brand-sym{position:relative;z-index:1;filter:drop-shadow(0 14px 34px rgba(3,18,20,.45)) drop-shadow(0 0 18px rgba(121,210,189,.35))}
+.curtain .c-burst,.curtain .c-ring{position:absolute;inset:-34%;border-radius:50%;opacity:0;padding:0;pointer-events:none}
+.curtain .c-burst{background:radial-gradient(circle,rgba(190,246,226,.85),rgba(121,210,189,.32) 42%,transparent 68%)}
+.curtain .c-ring{inset:-16%;border:1.5px solid rgba(190,246,226,.75)}
+.curtain .c-ring2{inset:-16%;border-color:rgba(121,210,189,.5)}
+.curtain.leaving .c-burst{animation:c-burst .5s ease-out .36s backwards}
+@keyframes c-burst{0%{opacity:0;transform:scale(.35)}30%{opacity:1}100%{opacity:0;transform:scale(1.55)}}
+.curtain.leaving .c-ring{animation:c-ring .52s cubic-bezier(.2,.7,.2,1) .38s backwards}
+.curtain.leaving .c-ring2{animation:c-ring .52s cubic-bezier(.2,.7,.2,1) .46s backwards}
+@keyframes c-ring{0%{opacity:0;transform:scale(.55)}25%{opacity:.9}100%{opacity:0;transform:scale(1.85)}}
+html.curtain-entry .c-ring{animation:c-ring .45s cubic-bezier(.2,.7,.2,1) .02s backwards}
+.curtain.leaving .logo-stack .brand-sym .lp{animation:c-blade-in .34s cubic-bezier(.2,1.35,.3,1) calc(.08s + var(--bi)*.045s) backwards}
+@keyframes c-blade-in{from{opacity:0;transform:rotate(-38deg) translate(-4%,7%)}60%{opacity:1}to{opacity:1;transform:rotate(0)}}
+.curtain.leaving .logo-stack .brand-sym .lp-dot{animation:c-dot-in .3s cubic-bezier(.2,1.7,.3,1) .28s backwards}
+@keyframes c-dot-in{from{opacity:0;transform:translateY(-46px) scale(.3)}60%{opacity:1}to{opacity:1;transform:none}}
+html.curtain-entry .logo-stack .brand-sym .lp{animation:c-blade-out .5s cubic-bezier(.5,0,.2,1) calc(.04s + var(--bi)*.02s) both}
+@keyframes c-blade-out{from{transform:rotate(0)}to{transform:rotate(calc(var(--k,0deg)*2.6))}}
+html.curtain-entry .curtain .logo-stack{animation:c-sym-home .52s cubic-bezier(.55,.02,.25,1) .04s both}
+@keyframes c-sym-home{0%{transform:translate(0,0) scale(1);opacity:1}
+  68%{opacity:1}
+  100%{transform:translate(calc(-50vw + max(41px,(100vw - 1200px)/2 + 41px)),calc(-50vh + 92px)) scale(.34);opacity:0}}
+/* destination name: masked letter rise in, masked rise out */
+.curtain small{opacity:1}
+.curtain.leaving small{animation:c-small-in .42s cubic-bezier(.2,.7,.1,1) .2s backwards}
+@keyframes c-small-in{from{opacity:0;transform:translateY(10px);letter-spacing:.34em}to{opacity:.85;transform:none;letter-spacing:.18em}}
+html.curtain-entry .curtain small{animation:c-small-out .32s ease-in both}
+@keyframes c-small-out{from{opacity:.85}to{opacity:0;transform:translateY(-12px);letter-spacing:.3em}}
+.curtain .cmask{display:inline-block;overflow:hidden;vertical-align:top;opacity:1;padding:0 0 .09em;margin-bottom:-.09em}
+.curtain .cletter{display:inline-block;opacity:1;padding:0;line-height:1.05;will-change:transform}
+.curtain.leaving .cletter{animation:c-letter-in .34s cubic-bezier(.2,.85,.25,1) calc(.15s + var(--li,0)*var(--lstep,.024s)) backwards}
+@keyframes c-letter-in{from{transform:translateY(112%) rotate(5deg)}to{transform:none}}
+html.curtain-entry .cletter{animation:c-letter-out .3s cubic-bezier(.55,.06,.35,1) calc(.02s + var(--li,0)*.014s) both}
+@keyframes c-letter-out{from{transform:none}to{transform:translateY(-112%) rotate(-4deg)}}
+@media(max-width:720px){
+  .c-panel{width:27%;left:calc(var(--pi)*18.25%)}
+  @keyframes c-sym-home{0%{transform:translate(0,0) scale(1);opacity:1}
+    68%{opacity:1}
+    100%{transform:translate(calc(-50vw + 44px),calc(-50vh + 88px)) scale(.4);opacity:0}}
+}
+/* reduced motion: one simple sweep, no panels stagger, sparks or assembly */
+@media(prefers-reduced-motion:reduce){
+  .c-glow,.c-sheen,.c-sparks,.curtain .c-burst,.curtain .c-ring{display:none!important}
+  .c-panels{transform:none!important;transition:none!important}
+  .curtain.leaving .c-panel,html.curtain-entry .c-panel{animation:none!important;transform:none!important}
+  .curtain.leaving{animation:curtain-in .35s ease-out both!important}
+  html.curtain-entry .curtain{animation:curtain-out .35s ease-in .05s both!important}
+  .curtain.leaving .logo-stack .brand-sym .lp,html.curtain-entry .logo-stack .brand-sym .lp,
+  html.curtain-entry .curtain .logo-stack,.curtain.leaving small,html.curtain-entry .curtain small,
+  .curtain.leaving .cletter,html.curtain-entry .cletter{animation:none!important}
+  .curtain small{opacity:.85}
+}

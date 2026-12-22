@@ -234,7 +234,7 @@ else swap();window.addEventListener("load",swap);})();
     (or dismisses the entry curtain). The timed navigation below is kept
     as the guarantee, so the curtain can never strand a page switch. */
  var reduceMotion=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
- function setCurtainName(name){ if(!cname)return; cname.textContent=""; String(name||"").split("").forEach(function(ch,i){ var s=document.createElement("span"); s.className="cletter"; s.style.setProperty("--li",i); s.textContent=ch===" "?"\u00a0":ch; cname.appendChild(s); }); }
+ function setCurtainName(name){ if(!cname)return; cname.textContent=""; var chars=String(name||"").split(""); cname.style.setProperty("--lstep",Math.min(26,Math.round(230/Math.max(chars.length,1)))+"ms"); chars.forEach(function(ch,i){ var m=document.createElement("span"); m.className="cmask"; var s=document.createElement("span"); s.className="cletter"; s.style.setProperty("--li",i); s.textContent=ch===" "?"\u00a0":ch; m.appendChild(s); cname.appendChild(m); }); }
  function goNow(){ if(navDone||!destHref)return; navDone=true; if(navTimer)clearTimeout(navTimer); window.location.assign(destHref); }
  if(curtain){
    curtain.addEventListener("pointermove",function(e){ if(reduceMotion)return; var nx=(e.clientX/window.innerWidth)*2-1, ny=(e.clientY/window.innerHeight)*2-1; curtain.style.setProperty("--ctx",nx.toFixed(3)); curtain.style.setProperty("--cty",ny.toFixed(3)); },{passive:true});
@@ -283,8 +283,8 @@ else swap();window.addEventListener("load",swap);})();
       setCurtainName(names[a.getAttribute("data-page")]||""); destHref=href; navDone=false;
       try{sessionStorage.setItem("ifp-curtain","1")}catch(err){}try{window.name="ifp-curtain"}catch(err){}
       if(curtain)curtain.classList.add("leaving");
-      /* navigate once the curtain has fully covered (450ms sweep + hold) */
-      navTimer=setTimeout(goNow,560);
+      /* navigate once the panels have covered and the symbol has assembled */
+      navTimer=setTimeout(goNow,620);
       /* invisible failsafe only if navigation was blocked outright;
          never re-assign (that restarted slow loads mid-switch) */
       setTimeout(function(){if(curtain)curtain.classList.remove("leaving");leaving=false;destHref=null},3000);
