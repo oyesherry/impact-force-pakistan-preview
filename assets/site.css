@@ -1415,8 +1415,8 @@ html{overflow-x:clip}
    The fill bars on department rows and structure boxes are gone.
    Team cards answer hover with lift, tilt glare, tagline reveal and a
    department-coloured accent sweep across the top edge. Structure
-   boxes glow on hover while a pulse travels the connector line to
-   them; the lines themselves are measured in site.js so every branch,
+   boxes glow on hover while their connector route lights up in the
+   department colour; the lines are measured in site.js so every branch,
    including the second department row, lands on its box. The CSS
    connectors below remain as the no-JS fallback, completed the same
    way: a centre riser through the column gap feeds a second branch
@@ -1462,8 +1462,15 @@ html{overflow-x:clip}
 .tree-lines{position:absolute;inset:0;width:100%;height:100%;z-index:0;
   pointer-events:none;overflow:visible}
 .tree-line{fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round}
-.tree-pulse .tp-dot{fill:#D9F6EC}
-.tree-pulse .tp-halo{fill:rgba(121,210,189,.35)}
+/* lit connector route: department colour (stroke set inline from the
+   box's --acc), shown only while that box is hovered or focused and
+   removed the moment it is not; entry fades in, nothing loops */
+.tree-lit{pointer-events:none;animation:tree-lit-in .18s ease-out both}
+@keyframes tree-lit-in{from{opacity:0}to{opacity:1}}
+.tree-lit-halo,.tree-lit-line{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tree-lit-halo{stroke-width:8;opacity:.16}
+.tree-lit-line{stroke-width:2.5;filter:drop-shadow(0 0 5px currentColor)}
+@media(prefers-reduced-motion:reduce){.tree-lit{animation:none}}
 .tree-svg>*:not(.tree-lines){position:relative;z-index:1}
 .tree-svg>.v{background:transparent}
 .tree-svg .row2::before,.tree-svg .dgrid::before,.tree-svg .dgrid::after{display:none!important}
@@ -1495,3 +1502,128 @@ html{overflow-x:clip}
   .card::before,.drow::before{transition:none}
   .dn .mem{transition:none}
 }
+
+/* ===== hierarchy colours =====
+   Rank order, highest first: President gold, Vice Presidents silver,
+   General Secretary bronze, then the departments in order: Volunteer
+   Management emerald, Media sky, Marketing coral (never gold),
+   Operations violet, Partnerships rose, Documentation aqua, Decor
+   orchid, Registration lime. Every ranked surface carries data-rank,
+   which sets --acc; accents, borders, glows and role labels all read
+   from it, so a rank looks the same on Home, Team, Structure, About
+   and in the profile sheet. site.js paints the same values. */
+:root{
+  --rank-president:#F5C451; --rank-vice-president:#D7E3EE; --rank-general-secretary:#E2A173;
+  --dept-volunteer-management:#35D99A; --dept-media:#54B9F2; --dept-marketing:#FF7E67;
+  --dept-operations:#A99BFF; --dept-partnerships:#F57FB8; --dept-documentation:#63C2C9;
+  --dept-decor:#D79BE8; --dept-registration:#A9CC6B;
+}
+[data-rank="president"]{--acc:var(--rank-president)}
+[data-rank="vice-president"]{--acc:var(--rank-vice-president)}
+[data-rank="general-secretary"]{--acc:var(--rank-general-secretary)}
+[data-rank="executive"]{--acc:var(--rank-vice-president)}
+[data-rank="volunteer-management"]{--acc:var(--dept-volunteer-management)}
+[data-rank="media"]{--acc:var(--dept-media)}
+[data-rank="marketing"]{--acc:var(--dept-marketing)}
+[data-rank="operations"]{--acc:var(--dept-operations)}
+[data-rank="partnerships"]{--acc:var(--dept-partnerships)}
+[data-rank="documentation"]{--acc:var(--dept-documentation)}
+[data-rank="decor"]{--acc:var(--dept-decor)}
+[data-rank="registration"]{--acc:var(--dept-registration)}
+.rank-name{color:var(--acc);font-weight:600}
+
+/* team cards + profile sheet portrait tile */
+.card{border-color:color-mix(in srgb,var(--acc,#79D2BD) 30%,transparent);
+  background:linear-gradient(165deg,color-mix(in srgb,var(--acc,#79D2BD) 8%,transparent),rgba(255,255,255,.03) 55%)}
+.card[data-rank="president"]{border-color:color-mix(in srgb,var(--acc) 65%,transparent);
+  background:linear-gradient(165deg,color-mix(in srgb,var(--acc) 16%,transparent),rgba(255,255,255,.03) 60%);
+  box-shadow:0 14px 38px rgba(0,0,0,.38),0 0 26px color-mix(in srgb,var(--acc) 26%,transparent)}
+.card[data-rank="vice-president"],.card[data-rank="general-secretary"]{
+  border-color:color-mix(in srgb,var(--acc) 48%,transparent);
+  box-shadow:0 12px 32px rgba(0,0,0,.34),0 0 18px color-mix(in srgb,var(--acc) 16%,transparent)}
+.card .ph,.sheet .ph{background:radial-gradient(120% 120% at 20% 0%,color-mix(in srgb,var(--acc,#79D2BD) 42%,transparent),transparent 55%),linear-gradient(150deg,#1E4749,#123033)}
+.card .ph small,.sheet .ph small{color:var(--acc,#79D2BD)}
+.card .ph.has-photo small{color:var(--acc,#EAF7F1)}
+.card .ph .in,.sheet .ph .in{color:color-mix(in srgb,var(--acc,#79D2BD) 68%,#fff);
+  text-shadow:0 8px 30px rgba(0,0,0,.35),0 0 26px color-mix(in srgb,var(--acc,#79D2BD) 45%,transparent)}
+.card:focus-visible{outline-color:var(--acc,#79D2BD)}
+.sheet{border-color:color-mix(in srgb,var(--acc,#79D2BD) 45%,transparent);
+  box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 34px color-mix(in srgb,var(--acc,#79D2BD) 18%,transparent)}
+.sheet .kicker{color:var(--acc,var(--mint))}
+
+/* team department filters carry their rank dot */
+.f[data-rank]{display:inline-flex;align-items:center;gap:8px}
+.f[data-rank]::before{content:"";width:9px;height:9px;border-radius:50%;flex:none;
+  background:var(--acc);box-shadow:0 0 10px color-mix(in srgb,var(--acc) 65%,transparent)}
+.f[data-rank="executive"]::before{background:linear-gradient(135deg,var(--rank-president) 0 38%,var(--rank-vice-president) 38% 68%,var(--rank-general-secretary) 68%);
+  box-shadow:0 0 10px rgba(245,196,81,.45)}
+.f[data-rank]:hover{border-color:color-mix(in srgb,var(--acc) 70%,transparent)}
+.f[data-rank][aria-pressed="true"]{background:color-mix(in srgb,var(--acc) 20%,#123033);
+  border-color:var(--acc);color:var(--ink);
+  box-shadow:0 8px 24px rgba(0,0,0,.32),0 0 18px color-mix(in srgb,var(--acc) 28%,transparent)}
+
+/* home leadership rows */
+.lead-row{position:relative;border-color:color-mix(in srgb,var(--acc,#79D2BD) 34%,transparent);
+  background:linear-gradient(120deg,color-mix(in srgb,var(--acc,#79D2BD) 8%,transparent),rgba(255,255,255,.03) 58%)}
+.lead-row::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;z-index:2;
+  background:linear-gradient(90deg,transparent,var(--acc,#79D2BD) 22%,var(--acc,#79D2BD) 78%,transparent);
+  transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease);pointer-events:none}
+.lead-row:hover::before,.lead-row:focus-visible::before{transform:scaleX(1)}
+.lead-row .r{color:var(--acc,var(--teal-text))}
+.lead-row:hover,.lead-row:focus-visible{border-color:color-mix(in srgb,var(--acc,#79D2BD) 68%,transparent);
+  background:linear-gradient(120deg,color-mix(in srgb,var(--acc,#79D2BD) 13%,transparent),rgba(255,255,255,.05) 60%);
+  box-shadow:0 20px 44px rgba(0,0,0,.36),0 10px 30px color-mix(in srgb,var(--acc,#79D2BD) 20%,transparent)}
+.lead-row:focus-visible{outline-color:var(--acc,#79D2BD)}
+.lead-row[data-rank="president"]{border-color:color-mix(in srgb,var(--acc) 62%,transparent);
+  background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 15%,transparent),rgba(255,255,255,.03) 60%);
+  box-shadow:0 16px 40px rgba(0,0,0,.36),0 0 28px color-mix(in srgb,var(--acc) 24%,transparent)}
+
+/* structure tree: executives */
+.tn{border-color:color-mix(in srgb,var(--acc,#79D2BD) 42%,transparent);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--acc,#79D2BD) 13%,transparent),rgba(255,255,255,.05) 65%);
+  transition:border-color .3s,box-shadow .35s,background .35s}
+.tn .t{color:var(--acc,var(--teal-text))}
+.tn:hover{border-color:color-mix(in srgb,var(--acc,#79D2BD) 75%,transparent);
+  box-shadow:0 14px 34px rgba(0,0,0,.34),0 0 22px color-mix(in srgb,var(--acc,#79D2BD) 30%,transparent)}
+.tn.p{background:linear-gradient(135deg,#FFE7AE,var(--rank-president) 55%,#D99A26)!important;
+  border-color:#FFE7AE;color:#2A1D04!important;
+  box-shadow:0 18px 44px rgba(0,0,0,.4),0 0 34px rgba(245,196,81,.38)}
+.tn.p .t{color:#6B4A08!important;opacity:1}
+.tn.p .n{color:#2A1D04!important}
+.tn.p:hover{border-color:#FFF3D6;box-shadow:0 20px 48px rgba(0,0,0,.42),0 0 44px rgba(245,196,81,.5)}
+
+/* structure tree: departments */
+.dn{border-color:color-mix(in srgb,var(--acc,#79D2BD) 34%,transparent);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--acc,#79D2BD) 9%,transparent),rgba(255,255,255,.045) 65%);
+  transition:opacity .45s var(--ease) var(--d,0s),transform .45s var(--ease) var(--d,0s),border-color .3s,box-shadow .35s,background .35s}
+.dn .pl{color:var(--acc,var(--teal-text))}
+.dn .mem span{color:var(--acc,var(--muted))}
+.dn:hover,.dn:focus-visible{border-color:color-mix(in srgb,var(--acc,#79D2BD) 78%,transparent);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--acc,#79D2BD) 16%,transparent),rgba(255,255,255,.05) 65%);
+  box-shadow:0 18px 42px rgba(0,0,0,.38),0 0 26px color-mix(in srgb,var(--acc,#79D2BD) 30%,transparent)}
+.dn:hover .n,.dn:focus-visible .n{color:var(--acc,var(--mint))}
+.dn:focus-visible{outline-color:var(--acc,#79D2BD)}
+.dn[aria-expanded="true"]{border-color:color-mix(in srgb,var(--acc,#79D2BD) 62%,transparent);
+  box-shadow:0 14px 34px rgba(0,0,0,.32),0 0 20px color-mix(in srgb,var(--acc,#79D2BD) 22%,transparent)}
+.dn.vm{border-color:color-mix(in srgb,var(--acc) 68%,transparent);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 17%,transparent),rgba(255,255,255,.05) 65%);
+  box-shadow:0 16px 40px rgba(0,0,0,.36),0 0 26px color-mix(in srgb,var(--acc) 24%,transparent)}
+
+/* about department rows */
+.drow{border-color:color-mix(in srgb,var(--acc,#79D2BD) 30%,transparent)!important;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--acc,#79D2BD) 8%,transparent),rgba(255,255,255,.03) 58%)}
+.drow::before{background:linear-gradient(90deg,transparent,var(--acc,#79D2BD) 22%,var(--acc,#79D2BD) 78%,transparent)}
+.drow h3{display:flex;align-items:center;gap:12px}
+.drow h3::before{content:"";width:11px;height:11px;border-radius:50%;flex:none;
+  background:var(--acc,#79D2BD);box-shadow:0 0 14px color-mix(in srgb,var(--acc,#79D2BD) 70%,transparent)}
+.drow:hover{border-color:color-mix(in srgb,var(--acc,#79D2BD) 62%,transparent)!important;
+  box-shadow:0 20px 44px rgba(0,0,0,.34),0 10px 30px color-mix(in srgb,var(--acc,#79D2BD) 18%,transparent)}
+.drow:hover h3{color:var(--acc,var(--mint))}
+.drow .who span{color:color-mix(in srgb,var(--acc,#79D2BD) 62%,var(--muted))}
+
+@media(prefers-reduced-motion:reduce){
+  .lead-row::before{transition:none}
+}
+.dgrid>.dn .n::before{color:var(--acc,var(--mint))}
+.dgrid>.dn:first-child{border-color:color-mix(in srgb,var(--acc) 55%,transparent);
+  background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 14%,transparent),rgba(255,255,255,.05) 65%)}

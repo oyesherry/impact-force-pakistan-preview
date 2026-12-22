@@ -45,7 +45,16 @@ else swap();window.addEventListener("load",swap);})();
     {n:"Asra Saif",r:"Head",dep:"Decor",tree:1,t:"Styles stages and event spaces.",b:"Asra leads Decor, planning how stages and event spaces are styled and coordinating setup with the team."},
     {n:"Hafsa Sheraz",r:"Head",dep:"Registration",tree:1,t:"Coordinates signups, lists and check in.",b:"Hafsa leads Registration, coordinating signups, attendee lists and check in on event day."}
   ];
-  var ACC={"Executive":"#79D2BD","Volunteer Management":"#7ED6A5","Media":"#6EC6FF","Marketing":"#FFC46B","Operations":"#B49CFF","Partnerships":"#FF9DB1","Documentation":"#9AD1D4","Decor":"#F2A7C3","Registration":"#A8E063"};
+  /* hierarchy colours, highest first: President gold, Vice Presidents
+     silver, General Secretary bronze, then departments in rank order
+     (Volunteer Management, Media, Marketing in coral, never gold,
+     Operations, Partnerships, Documentation, Decor, Registration).
+     Mirrored as the rank and dept custom properties in site.css for the static markup. */
+  var ACC={"Volunteer Management":"#35D99A","Media":"#54B9F2","Marketing":"#FF7E67","Operations":"#A99BFF","Partnerships":"#F57FB8","Documentation":"#63C2C9","Decor":"#D79BE8","Registration":"#A9CC6B"};
+  var RANK={"President":["president","#F5C451"],"Vice President":["vice-president","#D7E3EE"],"General Secretary":["general-secretary","#E2A173"]};
+  function slug(s){return s.toLowerCase().replace(/[^a-z]+/g,"-")}
+  function rankOf(p){return p.dep==="Executive"?(RANK[p.r]||["executive","#D7E3EE"]):[slug(p.dep),ACC[p.dep]||"#79D2BD"]}
+  function paint(elm,p){var r=rankOf(p);elm.dataset.rank=r[0];elm.style.setProperty("--acc",r[1])}
   function role(p){return p.dep==="Executive"?p.r:p.r+" • "+p.dep}
   function ini(n){var a=n.split(" ");return(a[0][0]+(a.length>1?a[a.length-1][0]:"")).toUpperCase()}
   /* asset prefix follows this script's own path (assets/ on home, ../ on sub-pages) */
@@ -67,7 +76,7 @@ else swap();window.addEventListener("load",swap);})();
   var ov=document.getElementById("ov"),sheet=document.getElementById("sheet"),lastFocus=null;
 
   function openP(p){
-    lastFocus=document.activeElement;sheet.innerHTML="";
+    lastFocus=document.activeElement;sheet.innerHTML="";paint(sheet,p);
     var bar=el("div","sbar");bar.appendChild(el("span",null,"Profile"));
     var x=el("button","sclose","Close");x.type="button";x.setAttribute("aria-label","Close profile");x.appendChild(el("i",null,"\u00d7"));x.addEventListener("click",closeP);bar.appendChild(x);
     var ph=tile(p);
@@ -95,7 +104,7 @@ else swap();window.addEventListener("load",swap);})();
   /* home leadership */
   var hl=document.getElementById("home-lead");
   if(hl){hl.innerHTML="";M.slice(0,4).forEach(function(p){
-    var b=el("button","lead-row rv"+(p.img?" has-photo":""));b.type="button";
+    var b=el("button","lead-row rv"+(p.img?" has-photo":""));b.type="button";paint(b,p);
     if(p.img){var pw=el("span","lead-photo");pw.appendChild(portrait(p,""));b.appendChild(pw)}
     b.appendChild(el("span","r",p.r));b.appendChild(el("span","n",p.n));
     b.appendChild(el("span","b",p.b.split(". ")[0].replace(/\.$/,"")+"."));
@@ -106,7 +115,7 @@ else swap();window.addEventListener("load",swap);})();
   var dl=document.getElementById("dlist");
   if(dl){dl.innerHTML="";Object.keys(D).forEach(function(k){
     if(D[k].hide)return;
-    var r=el("div","drow");r.appendChild(el("h3",null,k));r.appendChild(el("p",null,D[k].d));
+    var r=el("div","drow");r.dataset.rank=slug(k);r.style.setProperty("--acc",ACC[k]||"#79D2BD");r.appendChild(el("h3",null,k));r.appendChild(el("p",null,D[k].d));
     var w=el("div","who");D[k].l.forEach(function(s){w.appendChild(el("span",null,s))});r.appendChild(w);dl.appendChild(r);
   })}
 
@@ -127,7 +136,7 @@ else swap();window.addEventListener("load",swap);})();
     if(!arr.length){var nr=el("div","no-results","No one matches that search yet. Try a name, a role like \u201chead\u201d, or clear the department filter.");cards.appendChild(nr)}
     arr.forEach(function(p){
       var c=el("button","card");c.type="button";c.setAttribute("aria-label",p.n+", "+role(p));
-      c.style.setProperty("--acc",ACC[p.dep]||"#79D2BD");
+      paint(c,p);
       var ph=tile(p);
       c.appendChild(ph);c.appendChild(el("div","nm",p.n));c.appendChild(el("div","rl",role(p)));
       c.appendChild(el("div","rl2",p.t));
@@ -137,7 +146,8 @@ else swap();window.addEventListener("load",swap);})();
   }
   keys.forEach(function(k){
     var n=k==="All"?M.length:M.filter(function(p){return p.dep===k}).length;
-    var b=el("button","f",k+" ("+n+")");b.type="button";b.dataset.k=k;b.setAttribute("aria-pressed",k==="All"?"true":"false");
+    var b=el("button","f",k+" ("+n+")");b.type="button";b.dataset.k=k;
+    if(k!=="All"){b.dataset.rank=slug(k);if(ACC[k])b.style.setProperty("--acc",ACC[k])}b.setAttribute("aria-pressed",k==="All"?"true":"false");
     b.addEventListener("click",function(){draw(k)});fl.appendChild(b);
   });
   search.addEventListener("input",function(){draw(activeDept)});
@@ -152,6 +162,7 @@ else swap();window.addEventListener("load",swap);})();
     if(D[k].hide)return;
     var mem=M.filter(function(p){return p.dep===k&&p.tree});
     var b=el("button","dn");b.type="button";b.setAttribute("aria-expanded","false");
+    b.dataset.rank=slug(k);b.style.setProperty("--acc",ACC[k]||"#79D2BD");
     b.style.setProperty("--d",(.28+(deptN++)*.045)+"s");
     var t=el("div","top2");t.appendChild(el("span","n",k));t.appendChild(el("span","pl","+"));b.appendChild(t);
     if(k==="Volunteer Management"){b.classList.add("vm");b.appendChild(el("div","sub","Oversees all other departments"));b.style.setProperty("--d",".2s");deptN--}
@@ -605,8 +616,14 @@ else swap();window.addEventListener("load",swap);})();
   }
 
   /* structure connectors: measured lines that complete every branch
-     (including the second department row), with a pulse that travels
-     from Volunteer Management to the hovered or focused box */
+     (including the second department row). Hovering or focusing a
+     department box lights its connector route in that department's
+     colour for exactly as long as the box stays hovered or focused:
+     the lit route is a static overlay, removed synchronously on
+     pointer-out / focus-out, with no travelling dot, no animation
+     loop and no timers. (The old travelling pulse only stopped when
+     the cursor left the whole tree, so it kept running to one box
+     after the cursor had moved off it.) */
   (function(){
     var tree=document.getElementById("tree");
     if(!tree)return;
@@ -615,7 +632,7 @@ else swap();window.addEventListener("load",swap);})();
     svg.setAttribute("class","tree-lines");svg.setAttribute("aria-hidden","true");
     svg.setAttribute("focusable","false");
     tree.appendChild(svg);tree.classList.add("tree-svg");
-    var routes=new Map(),drawn=false,pulseRaf=0,pulseEl=null,pulseBox=null,drawnW=0,drawnH=0;
+    var routes=new Map(),drawn=false,litEl=null,litBox=null,hoverBox=null,focusBox=null,drawnW=0,drawnH=0;
     function rect(e,tr){var r=e.getBoundingClientRect();
       return{l:r.left-tr.left,t:r.top-tr.top,w:r.width,h:r.height,
         cx:r.left-tr.left+r.width/2,b:r.top-tr.top+r.height}}
@@ -656,7 +673,7 @@ else swap();window.addEventListener("load",swap);})();
       }
       /* general secretary to volunteer management */
       paths.push(pts([[G.cx,G.b],[G.cx,(G.b+V.t)/2],[V.cx,(G.b+V.t)/2],[V.cx,V.t]]));
-      routes.set(vm,[[G.cx,G.b],[V.cx,V.t]]);
+      routes.set(vm,[[G.cx,G.b],[G.cx,(G.b+V.t)/2],[V.cx,(G.b+V.t)/2],[V.cx,V.t]]);
       /* volunteer management branches to every department row; the
          centre riser runs through the column gap to the rows below,
          so no department hangs unconnected */
@@ -692,52 +709,64 @@ else swap();window.addEventListener("load",swap);})();
         }
       });
       drawn=true;
-      if(pulseBox)startPulse(pulseBox); /* keep the pulse alive across redraws */
+      /* the redraw wiped the overlay; relight only if a box is still
+         genuinely hovered or focused right now */
+      litEl=null;litBox=null;syncLit();
     }
-    function stopPulse(){
-      if(pulseRaf)cancelAnimationFrame(pulseRaf);pulseRaf=0;pulseBox=null;
-      if(pulseEl){pulseEl.remove();pulseEl=null}
+    function clearLit(){
+      if(litEl){litEl.remove();litEl=null}
+      litBox=null;
     }
-    function startPulse(box){
-      var keep=box;stopPulse();pulseBox=keep;
-      if(reduce)return;
+    function syncLit(){
+      var box=hoverBox||focusBox;
+      if(box===litBox&&(!box||litEl))return;
+      clearLit();
+      if(!box)return;
       var route=routes.get(box);
       if(!route||route.length<2)return;
-      var g=document.createElementNS(NS,"g");g.setAttribute("class","tree-pulse");
-      var halo=document.createElementNS(NS,"circle");halo.setAttribute("r","10");halo.setAttribute("class","tp-halo");
-      var dot=document.createElementNS(NS,"circle");dot.setAttribute("r","4");dot.setAttribute("class","tp-dot");
-      g.appendChild(halo);g.appendChild(dot);svg.appendChild(g);pulseEl=g;
-      var segs=[],total=0;
-      for(var i=1;i<route.length;i++){
-        var dx=route[i][0]-route[i-1][0],dy=route[i][1]-route[i-1][1];
-        var len=Math.hypot(dx,dy);segs.push({a:route[i-1],dx:dx,dy:dy,len:len,at:total});total+=len;
-      }
-      if(!total){stopPulse();return}
-      var dur=Math.max(520,Math.min(1150,total*1.5)),t0=null;
-      function frame(now){
-        if(!pulseEl)return;
-        if(!t0)t0=now;
-        var t=((now-t0)%(dur+420))/dur;
-        if(t>1){g.setAttribute("opacity","0");pulseRaf=requestAnimationFrame(frame);return}
-        var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,dist=e*total,pos=route[route.length-1];
-        for(var j=0;j<segs.length;j++){var s=segs[j];
-          if(dist<=s.at+s.len){var k=s.len?(dist-s.at)/s.len:0;pos=[s.a[0]+s.dx*k,s.a[1]+s.dy*k];break}}
-        g.setAttribute("transform","translate("+pos[0].toFixed(1)+" "+pos[1].toFixed(1)+")");
-        g.setAttribute("opacity",String(Math.min(1,t*6,(1-t)*6+.15)));
-        pulseRaf=requestAnimationFrame(frame);
-      }
-      pulseRaf=requestAnimationFrame(frame);
+      var acc=(box.style.getPropertyValue("--acc")||"").trim()||"#79D2BD";
+      var g=document.createElementNS(NS,"g");
+      g.setAttribute("class","tree-lit");g.setAttribute("aria-hidden","true");
+      ["tree-lit-halo","tree-lit-line"].forEach(function(cls){
+        var p=document.createElementNS(NS,"path");
+        p.setAttribute("d",pts(route));p.setAttribute("class",cls);
+        p.style.stroke=acc;p.style.color=acc;g.appendChild(p);
+      });
+      svg.appendChild(g);litEl=g;litBox=box;
+    }
+    function boxOf(e){
+      return e.target&&e.target.closest?e.target.closest(".dn"):null;
     }
     tree.addEventListener("pointerover",function(e){
-      var b=e.target&&e.target.closest?e.target.closest(".dn"):null;
-      if(b)startPulse(b);
+      hoverBox=boxOf(e);syncLit();
     },{passive:true});
-    tree.addEventListener("pointerleave",stopPulse,{passive:true});
+    tree.addEventListener("pointerout",function(e){
+      var b=boxOf(e);
+      if(b&&b===hoverBox&&!(e.relatedTarget&&b.contains(e.relatedTarget))){
+        hoverBox=null;syncLit();
+      }
+    },{passive:true});
+    tree.addEventListener("pointerleave",function(){
+      hoverBox=null;syncLit();
+    },{passive:true});
+    tree.addEventListener("pointercancel",function(){
+      hoverBox=null;syncLit();
+    },{passive:true});
+    tree.addEventListener("pointerup",function(e){
+      if(e.pointerType==="touch"){hoverBox=null;syncLit()}
+    },{passive:true});
     tree.addEventListener("focusin",function(e){
-      var b=e.target&&e.target.closest?e.target.closest(".dn"):null;
-      if(b)startPulse(b);
+      focusBox=boxOf(e);syncLit();
     });
-    tree.addEventListener("focusout",stopPulse);
+    tree.addEventListener("focusout",function(e){
+      var b=boxOf(e);
+      if(b&&b===focusBox&&!(e.relatedTarget&&b.contains(e.relatedTarget))){
+        focusBox=null;syncLit();
+      }
+    });
+    window.addEventListener("blur",function(){
+      hoverBox=null;focusBox=null;syncLit();
+    });
     draw();
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
     window.addEventListener("load",draw);
