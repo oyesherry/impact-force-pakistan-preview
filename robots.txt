@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://oyesherry.github.io/impact-force-pakistan-preview/sitemap.xml
