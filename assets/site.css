@@ -1192,3 +1192,76 @@ html.curtain-entry .logo-stack .lp{animation:blade-curtain-out .36s var(--ease) 
   .anim .row2::before,.anim .dgrid::before{transform:none!important;transition:none!important}
 }
 .anim .dn{transition:opacity .45s var(--ease) var(--d,0s),transform .45s var(--ease) var(--d,0s),border-color .2s}
+
+/* ===== marquee redesign + logo visibility fix =====
+   Logo root cause: on the GitHub copy each logo img is a 1px placeholder
+   whose real picture comes from img[data-img] in images.css, but the
+   blade stack copied only src, so header, footer and curtain logos were
+   invisible there. site.js now copies data-img onto every piece and
+   adds an unclipped base piece, so the symbol shows even if a clip or
+   an animation is unavailable. The symbol is also larger and brighter
+   against the dark header, and the watermark is present but subtle. */
+.brand img{width:46px;height:46px;filter:brightness(1.22) saturate(1.18) drop-shadow(0 4px 16px rgba(121,210,189,.55))}
+.logo-stack{width:46px;height:46px}
+@media(max-width:720px){.top .logo-stack,.top .brand img{width:50px;height:50px}}
+@media(max-width:400px){.top .logo-stack,.top .brand img{width:44px;height:44px}}
+@keyframes brand-glow{from{filter:brightness(1.18) saturate(1.15) drop-shadow(0 4px 13px rgba(121,210,189,.5))}
+  to{filter:brightness(1.3) saturate(1.22) drop-shadow(0 6px 22px rgba(121,210,189,.85))}}
+.logo-stack .lp-base{clip-path:none;opacity:1;z-index:0}
+.anim .logo-stack .lp-base{animation:logo-sweep .85s var(--ease) both}
+.anim-done .logo-stack .lp-base{opacity:1!important;clip-path:none!important;animation:none!important}
+.curtain .logo-stack .lp-base{clip-path:none}
+.vector-watermark{opacity:.115;filter:drop-shadow(0 0 34px rgba(121,210,189,.35))}
+@media(max-width:720px){.vector-watermark{opacity:.15}}
+.cc-symbol{filter:brightness(1.25) saturate(1.2) drop-shadow(0 3px 10px rgba(121,210,189,.65))}
+.back-top img{filter:brightness(1.22) saturate(1.18) drop-shadow(0 2px 9px rgba(121,210,189,.75))}
+
+/* marquee: tilted glowing band, gradient sweep, symbol separators,
+   words light up as they cross the centre (site.js drives speed,
+   hover pause, scroll reaction and the centre glow) */
+.marquee{position:relative;overflow:hidden;padding:0;border-block:0;
+  transform:rotate(-.7deg) scale(1.03);margin-block:10px;
+  background:linear-gradient(100deg,rgba(7,143,149,.16),rgba(121,210,189,.07) 38%,rgba(35,157,131,.18) 72%,rgba(7,143,149,.12));
+  box-shadow:0 18px 44px rgba(0,0,0,.34),inset 0 1px 0 rgba(121,210,189,.35),inset 0 -1px 0 rgba(121,210,189,.28)}
+.marquee::before,.marquee::after{content:"";position:absolute;top:0;bottom:0;width:110px;z-index:2;pointer-events:none}
+.marquee::before{left:0;background:linear-gradient(90deg,#0C2224,transparent)}
+.marquee::after{right:0;background:linear-gradient(-90deg,#0C2224,transparent)}
+.marquee .mq-sheen{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 42%,rgba(217,246,236,.14) 50%,transparent 58%);
+  background-size:220% 100%;animation:mq-sheen 5.5s ease-in-out infinite}
+@keyframes mq-sheen{0%,100%{background-position:120% 0}50%{background-position:-20% 0}}
+.marquee-track{display:flex;align-items:center;gap:0;width:max-content;padding:17px 0;
+  font:800 16px/1 var(--head);letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;
+  animation:scrollx 30s linear infinite;will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee.mq-live .marquee-track{animation:none}
+.mq-group{display:flex;align-items:center;gap:40px;padding-right:40px;flex:none}
+.mq-word{display:inline-block;color:rgba(247,248,246,.8);
+  --glow:0;
+  color:color-mix(in srgb,#8FE8D2 calc(var(--glow)*100%),rgba(247,248,246,.8));
+  text-shadow:0 0 calc(var(--glow)*22px) rgba(121,210,189,.75);
+  transform:scale(calc(1 + var(--glow)*.07))}
+.mq-accent{background:linear-gradient(92deg,#17A8AE,#79D2BD 55%,#D9F6EC);
+  background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:mq-grad 4.5s ease-in-out infinite alternate;
+  filter:drop-shadow(0 0 calc(4px + var(--glow)*14px) rgba(121,210,189,.55))}
+@keyframes mq-grad{from{background-position:0% 0}to{background-position:100% 0}}
+.mq-sym{width:27px;height:27px;object-fit:contain;flex:none;--glow:0;
+  opacity:calc(.62 + var(--glow)*.38);
+  transform:rotate(calc(var(--glow)*-10deg)) scale(calc(1 + var(--glow)*.22));
+  filter:brightness(1.28) saturate(1.2) drop-shadow(0 0 calc(3px + var(--glow)*12px) rgba(121,210,189,.8))}
+@media(max-width:640px){
+  .marquee-track{font-size:13.5px;letter-spacing:.2em;padding:14px 0}
+  .mq-group{gap:28px;padding-right:28px}
+  .mq-sym{width:22px;height:22px}
+  .marquee::before,.marquee::after{width:52px}
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee{transform:none}
+  .marquee-track{animation:none!important;flex-wrap:wrap;width:auto;justify-content:center}
+  .mq-group{flex-wrap:wrap;justify-content:center;padding-right:0;row-gap:12px}
+  .mq-group:not(:first-child){display:none}
+  .marquee .mq-sheen{display:none}
+  .mq-accent{animation:none}
+  .anim .logo-stack .lp-base{animation:none}
+}

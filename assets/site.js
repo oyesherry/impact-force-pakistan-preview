@@ -512,9 +512,14 @@
   function logoStack(img){
     var stack=document.createElement("span");
     stack.className="logo-stack";stack.setAttribute("aria-hidden","true");
-    ["lp lp0","lp lp1","lp lp2","lp lp3","lp lp-dot"].forEach(function(cls){
+    ["lp lp-base","lp lp0","lp lp1","lp lp2","lp lp3","lp lp-dot"].forEach(function(cls){
       var piece=document.createElement("img");
       piece.className=cls;piece.src=img.src;piece.alt="";
+      /* GitHub copy: the real picture comes from img[data-img] in
+         images.css and src is a 1px placeholder, so copy data-img too
+         or every blade piece renders invisible */
+      var di=img.getAttribute("data-img");
+      if(di)piece.setAttribute("data-img",di);
       piece.decoding="async";stack.appendChild(piece);
     });
     img.parentNode.replaceChild(stack,img);
@@ -554,7 +559,11 @@
   backTop.type="button";backTop.className="back-top";
   backTop.setAttribute("aria-label","Back to top");
   var btImg=document.createElement("img");
-  btImg.src=ASSET+"logo-symbol.png?v=3";btImg.alt="";btImg.decoding="async";
+  if(document.querySelector('img[data-img="logo-symbol"]')){
+    btImg.src="data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+    btImg.setAttribute("data-img","logo-symbol");
+  }else btImg.src=ASSET+"logo-symbol.png?v=4";
+  btImg.alt="";btImg.decoding="async";
   backTop.appendChild(btImg);document.body.appendChild(backTop);
   backTop.addEventListener("click",function(){
     window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
@@ -807,4 +816,50 @@
     btn.appendChild(ripple);
     setTimeout(function(){if(ripple.parentNode)ripple.parentNode.removeChild(ripple)},700);
   },{passive:true});
+
+  /* marquee: JS driven so speed reacts to scroll, hover pauses it and
+     each word and symbol lights up as it crosses the centre. Without
+     JS the CSS scrollx animation runs; reduced motion stays static. */
+  var mq=document.querySelector(".marquee");
+  if(mq&&!reduce){
+    var mqTrack=mq.querySelector(".marquee-track");
+    var mqGroup=mq.querySelector(".mq-group");
+    var sheen=document.createElement("span");
+    sheen.className="mq-sheen";sheen.setAttribute("aria-hidden","true");
+    mq.appendChild(sheen);
+    mq.classList.add("mq-live");
+    var mqItems=Array.prototype.slice.call(mq.querySelectorAll(".mq-word,.mq-sym"));
+    var mqOffset=0,mqSpeed=0,mqBoost=0,mqHover=false,mqLast=0,mqLastScroll=scrollY,mqVisible=true;
+    mq.addEventListener("pointerenter",function(){mqHover=true});
+    mq.addEventListener("pointerleave",function(){mqHover=false});
+    if("IntersectionObserver" in window){
+      new IntersectionObserver(function(es){mqVisible=es[0].isIntersecting}).observe(mq);
+    }
+    function mqTick(now){
+      requestAnimationFrame(mqTick);
+      if(!mqLast)mqLast=now;
+      var dt=Math.min(.05,(now-mqLast)/1000);mqLast=now;
+      var sy=scrollY,dsy=sy-mqLastScroll;mqLastScroll=sy;
+      if(dsy)mqBoost=Math.max(-420,Math.min(420,mqBoost+dsy*7));
+      mqBoost*=Math.pow(.12,dt);
+      var target=mqHover?0:58+mqBoost;
+      mqSpeed+=(target-mqSpeed)*Math.min(1,dt*5.5);
+      if(!mqVisible&&Math.abs(mqSpeed)<.5)return;
+      var gw=mqGroup.getBoundingClientRect().width;
+      if(gw>0){
+        mqOffset=(mqOffset-mqSpeed*dt)%gw;
+        if(mqOffset>0)mqOffset-=gw;
+        mqTrack.style.transform="translate3d("+mqOffset.toFixed(1)+"px,0,0)";
+      }
+      var cx=innerWidth/2,range=Math.min(430,innerWidth*.42);
+      for(var i=0;i<mqItems.length;i++){
+        var r=mqItems[i].getBoundingClientRect();
+        if(r.right<-60||r.left>innerWidth+60){mqItems[i].style.setProperty("--glow","0");continue}
+        var d=Math.abs(r.left+r.width/2-cx);
+        var g=Math.max(0,1-d/range);g=g*g*(3-2*g);
+        mqItems[i].style.setProperty("--glow",g.toFixed(3));
+      }
+    }
+    requestAnimationFrame(mqTick);
+  }
 })();
