@@ -881,3 +881,33 @@ html.curtain-entry .curtain>span{animation:curtain-label-out .2s .06s both}
   .logo-anim,.brand img{transition:none}
   .logo-anim:hover,.brand:hover img{transform:none}
 }
+
+/* footer: compact three column block, clearly distinct from the sticky top
+   nav (no pill menu, no giant headline). Glass gradient + animated logos kept. */
+footer{background:linear-gradient(180deg,rgba(10,27,29,.55),#061214);border-top:1px solid rgba(255,255,255,.1)}
+.foot-grid{display:grid;gap:36px 48px;padding-block:clamp(40px,5vw,56px) 36px}
+@media(min-width:900px){.foot-grid{grid-template-columns:1.5fr 1.1fr 1fr}}
+.foot-brand .brand{display:inline-flex}
+.foot-brand p{margin-top:16px;color:var(--on-ink-muted);font-size:15px;max-width:38ch}
+.foot-tag{margin-top:14px;font:700 12.5px/1.5 var(--head);letter-spacing:.14em;text-transform:uppercase;color:var(--mint)}
+footer nav.foot-col{display:block;padding:0;margin:0}
+.foot-col h2{font:600 12px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-bottom:14px}
+.foot-col ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.foot-explore{grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;column-gap:20px}
+.foot-col a{display:inline-flex;align-items:center;gap:7px;padding-block:5px;color:var(--on-ink-muted);text-decoration:none;font:500 15px/1.45 var(--body);transition:color .25s,transform .25s var(--ease)}
+.foot-col a:hover{color:var(--on-ink);transform:translateX(3px)}
+.foot-col a .arr{color:var(--mint);font-size:13px}
+.foot-loc{margin-top:16px;color:var(--on-ink-muted);font-size:14px;max-width:30ch}
+.foot-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 32px;padding-block:20px 26px;border-top:1px solid rgba(255,255,255,.09);color:var(--on-ink-muted);font-size:13px}
+.foot-bar strong{color:var(--on-ink);font-weight:600}
+.foot-lockup{gap:14px}
+.foot-lockup i{height:34px}
+.foot-lockup .tih-logo{height:54px}
+.foot-lockup .uol-logo{height:40px}
+@media(max-width:640px){
+  .foot-grid{gap:30px;padding-block:36px 28px}
+  .foot-bar{flex-direction:column;align-items:flex-start;gap:16px}
+  .foot-lockup .tih-logo{height:48px}
+  .foot-lockup .uol-logo{height:36px}
+}
+@media(prefers-reduced-motion:reduce){.foot-col a{transition:none}.foot-col a:hover{transform:none}}
