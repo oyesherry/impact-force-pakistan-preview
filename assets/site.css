@@ -1507,16 +1507,16 @@ html{overflow-x:clip}
    Rank order, highest first: President gold, Vice Presidents silver,
    General Secretary bronze, then the departments in order: Volunteer
    Management emerald, Media sky, Marketing coral (never gold),
-   Operations violet, Partnerships rose, Documentation aqua, Decor
-   orchid, Registration lime. Every ranked surface carries data-rank,
+   Operations violet, Partnerships lavender, Documentation aqua, Decor
+   pink, Registration lime. Every ranked surface carries data-rank,
    which sets --acc; accents, borders, glows and role labels all read
    from it, so a rank looks the same on Home, Team, Structure, About
    and in the profile sheet. site.js paints the same values. */
 :root{
   --rank-president:#F5C451; --rank-vice-president:#D7E3EE; --rank-general-secretary:#E2A173;
   --dept-volunteer-management:#35D99A; --dept-media:#54B9F2; --dept-marketing:#FF7E67;
-  --dept-operations:#A99BFF; --dept-partnerships:#F57FB8; --dept-documentation:#63C2C9;
-  --dept-decor:#D79BE8; --dept-registration:#A9CC6B;
+  --dept-operations:#A99BFF; --dept-partnerships:#C8B6FF; --dept-documentation:#63C2C9;
+  --dept-decor:#FF8FBF; --dept-registration:#A9CC6B;
 }
 [data-rank="president"]{--acc:var(--rank-president)}
 [data-rank="vice-president"]{--acc:var(--rank-vice-president)}
@@ -1627,3 +1627,51 @@ html{overflow-x:clip}
 .dgrid>.dn .n::before{color:var(--acc,var(--mint))}
 .dgrid>.dn:first-child{border-color:color-mix(in srgb,var(--acc) 55%,transparent);
   background:linear-gradient(150deg,color-mix(in srgb,var(--acc) 14%,transparent),rgba(255,255,255,.05) 65%)}
+
+/* ===== event highlights, Partnerships subtitle, interactive curtain ===== */
+.card .rl-sub{font:600 11px/1.35 var(--head);letter-spacing:.04em;color:var(--acc,#C8B6FF);margin-top:3px}
+.sheet .sheet-sub{font:600 12px/1.35 var(--head);letter-spacing:.04em;color:var(--acc,#C8B6FF);margin:-4px 0 10px}
+.highlights{padding-block:clamp(48px,8vw,96px)}
+.hl-grid{display:grid;gap:28px;align-items:center}
+@media(min-width:900px){.hl-grid{grid-template-columns:1fr auto;gap:56px}}
+.hl-lede{color:var(--muted);max-width:46ch;font-size:17px;line-height:1.65}
+.hl-frame{position:relative;margin:0;justify-self:center;width:min(400px,100%);
+  padding:12px;border-radius:30px;border:1px solid rgba(255,255,255,.16);
+  background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 55%);
+  box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 40px rgba(7,143,149,.18);
+  backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%)}
+.hl-video{display:block;width:100%;height:auto;aspect-ratio:9/16;max-height:min(78vh,680px);
+  object-fit:cover;border-radius:20px;background:#0B3B3E}
+.hl-frame figcaption{font-size:13px;color:var(--muted);text-align:center;padding:12px 6px 4px}
+.hl-play{position:absolute;left:50%;top:calc(50% - 24px);transform:translate(-50%,-50%);
+  width:76px;height:76px;border-radius:50%;border:1px solid rgba(255,255,255,.45);cursor:pointer;
+  background:rgba(11,59,62,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  display:grid;place-items:center;transition:transform .3s var(--ease),background .3s}
+.hl-play:hover{transform:translate(-50%,-50%) scale(1.07);background:rgba(7,143,149,.65)}
+.hl-play:focus-visible{outline:2px solid var(--mint);outline-offset:4px}
+.hl-play span{width:0;height:0;margin-left:5px;border-top:13px solid transparent;
+  border-bottom:13px solid transparent;border-left:21px solid #fff}
+.hl-play[hidden]{display:none}
+.hl-fallback{color:var(--muted);font-size:13.5px;text-align:center;padding:10px 10px 0;margin:0}
+.hl-fallback[hidden]{display:none}
+/* curtain responds to the cursor while it crosses; click skips ahead */
+.curtain.leaving,html.curtain-entry .curtain{pointer-events:auto;cursor:pointer}
+.curtain .logo-stack{transform:translate(calc(var(--ctx,0)*12px),calc(var(--cty,0)*9px)) rotate(calc(var(--ctx,0)*7deg));
+  transition:transform .22s ease-out}
+.curtain .brand-sym .lp{transition:transform .22s ease-out}
+.curtain.leaving .brand-sym .lp,html.curtain-entry .curtain .brand-sym .lp{
+  transform:rotate(calc(var(--ctx,0)*var(--k,0deg)*1.6))}
+.curtain #cname{display:inline-block}
+.curtain .cletter{display:inline-block}
+.curtain.leaving .cletter{animation:cletter-in .38s cubic-bezier(.2,.7,.1,1) calc(.08s + var(--li,0)*.028s) backwards}
+@keyframes cletter-in{from{opacity:0;transform:translateY(26px) rotate(4deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .curtain .logo-stack,.curtain .brand-sym .lp{transform:none!important;transition:none!important}
+  .curtain.leaving .cletter{animation:none!important}
+  .hl-play{transition:none}
+}
+/* entry blades finish their sweep, then answer the cursor fan above */
+html.curtain-entry .curtain .brand-sym .lp{animation-fill-mode:backwards}
+/* destination letters are spans inside the curtain label: undo the label
+   span padding/opacity so they sit tight and stay visible after staggering */
+.curtain .cletter{opacity:1;padding:0}

@@ -50,7 +50,7 @@ else swap();window.addEventListener("load",swap);})();
      (Volunteer Management, Media, Marketing in coral, never gold,
      Operations, Partnerships, Documentation, Decor, Registration).
      Mirrored as the rank and dept custom properties in site.css for the static markup. */
-  var ACC={"Volunteer Management":"#35D99A","Media":"#54B9F2","Marketing":"#FF7E67","Operations":"#A99BFF","Partnerships":"#F57FB8","Documentation":"#63C2C9","Decor":"#D79BE8","Registration":"#A9CC6B"};
+  var ACC={"Volunteer Management":"#35D99A","Media":"#54B9F2","Marketing":"#FF7E67","Operations":"#A99BFF","Partnerships":"#C8B6FF","Documentation":"#63C2C9","Decor":"#FF8FBF","Registration":"#A9CC6B"};
   var RANK={"President":["president","#F5C451"],"Vice President":["vice-president","#D7E3EE"],"General Secretary":["general-secretary","#E2A173"]};
   function slug(s){return s.toLowerCase().replace(/[^a-z]+/g,"-")}
   function rankOf(p){return p.dep==="Executive"?(RANK[p.r]||["executive","#D7E3EE"]):[slug(p.dep),ACC[p.dep]||"#79D2BD"]}
@@ -80,7 +80,7 @@ else swap();window.addEventListener("load",swap);})();
     var bar=el("div","sbar");bar.appendChild(el("span",null,"Profile"));
     var x=el("button","sclose","Close");x.type="button";x.setAttribute("aria-label","Close profile");x.appendChild(el("i",null,"\u00d7"));x.addEventListener("click",closeP);bar.appendChild(x);
     var ph=tile(p);
-    var t=el("div");t.appendChild(el("div","kicker",role(p)));
+    var t=el("div");t.appendChild(el("div","kicker",role(p))); if(p.dep==="Partnerships")t.appendChild(el("div","sheet-sub","Business Development"));
     var h=el("h3",null,p.n);h.id="ov-name";t.appendChild(h);
     t.appendChild(el("div","meta",p.t));
     t.appendChild(el("p","bio",p.b||(role(p)+" at Impact Force Pakistan. "+(D[p.dep]?D[p.dep].d:""))));
@@ -138,7 +138,7 @@ else swap();window.addEventListener("load",swap);})();
       var c=el("button","card");c.type="button";c.setAttribute("aria-label",p.n+", "+role(p));
       paint(c,p);
       var ph=tile(p);
-      c.appendChild(ph);c.appendChild(el("div","nm",p.n));c.appendChild(el("div","rl",role(p)));
+      c.appendChild(ph);c.appendChild(el("div","nm",p.n));c.appendChild(el("div","rl",role(p))); if(p.dep==="Partnerships")c.appendChild(el("div","rl-sub","Business Development"));
       c.appendChild(el("div","rl2",p.t));
       c.style.setProperty("--i",Math.min(arr.indexOf(p),14));c.addEventListener("click",function(){openP(p)});cards.appendChild(c);
     });
@@ -227,7 +227,33 @@ else swap();window.addEventListener("load",swap);})();
       e.target.style.animation="none";
     }
   });
-  var curtain=document.getElementById("curtain"),cname=document.getElementById("cname"),leaving=false;
+  var curtain=document.getElementById("curtain"),cname=document.getElementById("cname"),leaving=false,destHref=null,navTimer=null,navDone=false;
+ /* interactive curtain: destination name letters stagger in, the symbol
+    tilts/follows the cursor and its blades fan with horizontal movement,
+    and clicking/tapping the curtain skips straight to the destination
+    (or dismisses the entry curtain). The timed navigation below is kept
+    as the guarantee, so the curtain can never strand a page switch. */
+ var reduceMotion=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ function setCurtainName(name){ if(!cname)return; cname.textContent=""; String(name||"").split("").forEach(function(ch,i){ var s=document.createElement("span"); s.className="cletter"; s.style.setProperty("--li",i); s.textContent=ch===" "?"\u00a0":ch; cname.appendChild(s); }); }
+ function goNow(){ if(navDone||!destHref)return; navDone=true; if(navTimer)clearTimeout(navTimer); window.location.assign(destHref); }
+ if(curtain){
+   curtain.addEventListener("pointermove",function(e){ if(reduceMotion)return; var nx=(e.clientX/window.innerWidth)*2-1, ny=(e.clientY/window.innerHeight)*2-1; curtain.style.setProperty("--ctx",nx.toFixed(3)); curtain.style.setProperty("--cty",ny.toFixed(3)); },{passive:true});
+   curtain.addEventListener("pointerleave",function(){ curtain.style.setProperty("--ctx","0"); curtain.style.setProperty("--cty","0"); });
+   curtain.addEventListener("click",function(){ if(leaving&&destHref)goNow(); else document.documentElement.classList.remove("curtain-entry"); });
+ }
+ /* event highlights: tap the poster/play button to play; if the video file
+    is unavailable (text-only GitHub copy) keep the poster and say so */
+ Array.prototype.forEach.call(document.querySelectorAll(".hl-video"),function(v){
+   var wrap=v.closest?v.closest(".hl-frame"):null, btn=wrap?wrap.querySelector(".hl-play"):null, note=wrap?wrap.querySelector(".hl-fallback"):null;
+   function unavailable(){ if(btn)btn.hidden=true; if(note)note.hidden=false; if(wrap)wrap.classList.add("hl-unavailable"); }
+   if(!v.querySelector("source")&&!v.getAttribute("src"))unavailable();
+   v.addEventListener("error",unavailable,true);
+   var s=v.querySelector("source"); if(s)s.addEventListener("error",unavailable);
+   if(btn)btn.addEventListener("click",function(){ var p=v.play(); if(p&&p.catch)p.catch(unavailable); });
+   v.addEventListener("play",function(){ if(btn)btn.hidden=true; });
+   v.addEventListener("pause",function(){ if(btn&&!v.ended)btn.hidden=false; });
+   v.addEventListener("ended",function(){ if(btn)btn.hidden=false; });
+ });
   /* warm the destination document on hover/focus/touch-start so the page
      is already here when the curtain reaches the 430ms swap point */
   var warmed={};
@@ -254,14 +280,14 @@ else swap();window.addEventListener("load",swap);})();
       e.preventDefault();
       leaving=true;
       if(typeof setMenu==="function")setMenu(false);
-      if(cname)cname.textContent=names[a.getAttribute("data-page")]||"";
+      setCurtainName(names[a.getAttribute("data-page")]||""); destHref=href; navDone=false;
       try{sessionStorage.setItem("ifp-curtain","1")}catch(err){}try{window.name="ifp-curtain"}catch(err){}
       if(curtain)curtain.classList.add("leaving");
       /* navigate once the curtain has fully covered (450ms sweep + hold) */
-      setTimeout(function(){window.location.assign(href)},560);
+      navTimer=setTimeout(goNow,560);
       /* invisible failsafe only if navigation was blocked outright;
          never re-assign (that restarted slow loads mid-switch) */
-      setTimeout(function(){if(curtain)curtain.classList.remove("leaving");leaving=false},3000);
+      setTimeout(function(){if(curtain)curtain.classList.remove("leaving");leaving=false;destHref=null},3000);
     }catch(err){
       /* never strand a click: fall through to plain navigation */
       try{var t=e.target&&e.target.closest?e.target.closest("a[data-page-link]"):null;
@@ -272,7 +298,7 @@ else swap();window.addEventListener("load",swap);})();
   setTimeout(function(){document.documentElement.classList.remove("curtain-entry")},950);
   window.addEventListener("pageshow",function(e){
     if(!e.persisted)return; /* initial load: let the curtain-out finish */
-    leaving=false;
+    leaving=false; destHref=null; navDone=false;
     if(curtain)curtain.classList.remove("leaving");
     document.documentElement.classList.remove("curtain-entry");
     document.documentElement.style.overflow="";
