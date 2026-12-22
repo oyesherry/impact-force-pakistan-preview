@@ -1111,3 +1111,84 @@ html.curtain-entry .logo-stack .lp{animation:blade-curtain-out .36s var(--ease) 
 .hero-meta{justify-content:space-between}
 .hero-meta .hero-lockup{flex-basis:auto;margin-top:0;margin-left:auto}
 @media(max-width:640px){.hero-meta .hero-lockup{flex-basis:100%;margin-left:0}}
+
+/* ===== stability fixes: Structure + Events inconsistencies =====
+   Root causes fixed here, motion kept:
+   1. The 1.25s anim-done failsafe used transform/transition !important,
+      which permanently killed hover lift and 3D tilt on .rv/.dn boxes and
+      snapped department boxes that were still in their delayed reveal.
+      It now only rescues opacity, and only pins transform while the box
+      is not hovered, so the settled state is stable and interactive.
+   2. Session rows used cardin (scale .97), so the box visibly shrank;
+      they now rise without scaling. Tab switches after 1.25s animate
+      again (sess/card removed from the anim-done animation kill list).
+   3. The day tab row was overflow-x:auto, which clips the hover lift
+      and selected shadow a little; tabs flex to fit, so it is visible.
+   4. Tree connectors ended in the gap between boxes; branch bars with
+      drops now land on each box centre. Expanding a department no
+      longer stretches its whole row. */
+
+/* 1. failsafe that cannot strand or freeze a box */
+.anim-done .page.on>*,.anim-done .mask>span,.anim-done .logo-reveal{animation:none!important}
+.anim-done .rv,.anim-done .dn{opacity:1!important}
+.anim-done .rv:not(:hover),.anim-done .dn:not(:hover){transform:none!important}
+/* fallback rescues run after the real reveals, never over them */
+.anim .rv{animation:rv-fallback .5s var(--ease) 1.55s forwards}
+.anim .dn{animation:rv-fallback .4s var(--ease) 1.35s forwards}
+
+/* 2. events: stable boxes, no shrink, no clip */
+.anim .sess{animation:sessin .45s var(--ease) both;animation-delay:calc(var(--i,0)*60ms)}
+@keyframes sessin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.days{overflow:visible;margin:24px 0 14px;padding:4px 0 10px}
+.day-ink{bottom:2px;transition:opacity .3s}
+.day-ink.ready{transition:left .48s var(--ease),width .48s var(--ease),opacity .3s}
+.daycard{border-radius:18px;background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.12);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:height .45s var(--ease)}
+.sess{border-top-color:rgba(255,255,255,.09)}
+.sess:last-child{padding-bottom:4px}
+.ev-fig img{border-radius:18px}
+@media(prefers-reduced-motion:reduce){.daycard{transition:none}.anim .sess{animation:none}}
+
+/* 3. structure: spacing, heights and connectors match the other pages */
+#p-structure .sh{margin-bottom:16px}
+.hint{margin-bottom:30px}
+.dgrid{align-items:start;gap:16px}
+.dn .pl{line-height:1}
+.dn .sub{line-height:1.45}
+.dept-bar{margin-top:12px}
+.dn .mem{margin-top:16px}
+.dn .mem div{line-height:1.45}
+.dn .mem span{line-height:1.3;margin-bottom:2px}
+@media(min-width:721px){
+  .tree>.v:nth-of-type(2){height:14px}
+  .row2{position:relative;padding-top:14px}
+  .row2::before{content:"";position:absolute;top:0;left:calc(50% - 129px);right:calc(50% - 129px);height:14px;
+    background:
+      linear-gradient(var(--green),var(--green)) left top/2px 100% no-repeat,
+      linear-gradient(var(--green),var(--green)) right top/2px 100% no-repeat,
+      linear-gradient(var(--green),var(--green)) left top/100% 2px no-repeat;
+    transform-origin:center}
+  .anim .row2::before{transform:scaleX(0);transition:transform .55s var(--ease) .25s}
+  .anim .tree.in .row2::before{transform:scaleX(1)}
+}
+@media(min-width:1090px){
+  .tree>.v:nth-of-type(8){height:14px}
+  .dgrid{padding-top:14px}
+  .dgrid::before{content:"";display:block;position:absolute;top:0;left:0;right:0;height:14px;
+    background:
+      linear-gradient(var(--green),var(--green)) calc(12.5% - 7px) top/2px 100% no-repeat,
+      linear-gradient(var(--green),var(--green)) calc(37.5% - 3px) top/2px 100% no-repeat,
+      linear-gradient(var(--green),var(--green)) calc(62.5% + 1px) top/2px 100% no-repeat,
+      linear-gradient(var(--green),var(--green)) calc(87.5% + 5px) top/2px 100% no-repeat,
+      linear-gradient(var(--green),var(--green)) calc(12.5% - 7px) top/calc(75% + 12px) 2px no-repeat;
+    transform-origin:center}
+  .anim .dgrid::before{transition:transform .6s var(--ease) .35s}
+}
+@media(max-width:720px){
+  .tn{width:100%;max-width:420px}
+  .row2 .tn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .anim .row2::before,.anim .dgrid::before{transform:none!important;transition:none!important}
+}
+.anim .dn{transition:opacity .45s var(--ease) var(--d,0s),transform .45s var(--ease) var(--d,0s),border-color .2s}
