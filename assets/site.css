@@ -911,3 +911,39 @@ footer nav.foot-col{display:block;padding:0;margin:0}
   .foot-lockup .uol-logo{height:36px}
 }
 @media(prefers-reduced-motion:reduce){.foot-col a{transition:none}.foot-col a:hover{transform:none}}
+
+/* The Innovation Hub official links: animated icon row in the footer brand
+   column and on the Contact page. Staggered entrance, idle float with a
+   breathing glow, hover lift with brand color fill and icon pop. Entrance
+   uses backwards fill and hover uses the translate/scale properties, so
+   nothing can strand invisible and hover always works. Curtain timing and
+   page switch animation are untouched. */
+.hub-social{margin-top:22px}
+.hub-social-label{display:block;font:600 12px/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin-bottom:12px}
+.hub-social-row{display:flex;flex-wrap:wrap;gap:10px}
+.hub-ic{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;color:var(--mint);text-decoration:none;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 18px rgba(0,0,0,.28);overflow:hidden;transition:translate .35s var(--ease),color .3s,border-color .35s,box-shadow .35s}
+.hub-social-row.lg .hub-ic{width:50px;height:50px;border-radius:16px}
+.hub-ic::before{content:"";position:absolute;inset:0;background:var(--brand-bg,var(--teal));opacity:0;transition:opacity .35s}
+.hub-ic::after{content:"";position:absolute;inset:-40%;border-radius:50%;background:radial-gradient(circle,rgba(121,210,189,.32),transparent 68%);opacity:.45;pointer-events:none;animation:hub-glow 3.4s ease-in-out calc(var(--i,0)*.4s) infinite alternate}
+@keyframes hub-glow{from{opacity:.3;transform:scale(.85)}to{opacity:.75;transform:scale(1.1)}}
+.hub-ic svg{position:relative;z-index:1;width:21px;height:21px;animation:hub-float 3.4s ease-in-out calc(var(--i,0)*.4s) infinite alternate;transition:scale .35s var(--ease),rotate .35s var(--ease)}
+.hub-social-row.lg .hub-ic svg{width:24px;height:24px}
+@keyframes hub-float{from{transform:translateY(1.5px)}to{transform:translateY(-2px)}}
+.anim .hub-ic{animation:hub-in .7s var(--ease) calc(.15s + var(--i,0)*.09s) backwards}
+@keyframes hub-in{from{opacity:0;transform:translateY(16px) scale(.78) rotate(-9deg)}to{opacity:1;transform:none}}
+.anim-done .hub-ic{animation:none}
+.hub-web{--brand:#17A8AE;--brand-bg:linear-gradient(135deg,#078F95,#239D83);--pop-rot:14deg}
+.hub-ig{--brand:#D62976;--brand-bg:linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 55%,#962FBF 80%,#4F5BD5);--pop-rot:-8deg}
+.hub-fb{--brand:#1877F2;--brand-bg:#1877F2;--pop-rot:8deg}
+.hub-in{--brand:#0A66C2;--brand-bg:#0A66C2;--pop-rot:-8deg}
+.hub-ic:hover,.hub-ic:focus-visible{translate:0 -4px;color:#fff;border-color:transparent;box-shadow:0 14px 30px color-mix(in srgb,var(--brand) 48%,transparent)}
+.hub-ic:hover::before,.hub-ic:focus-visible::before{opacity:1}
+.hub-ic:hover svg,.hub-ic:focus-visible svg{scale:1.18;rotate:var(--pop-rot,0deg)}
+.hub-ic:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.hub-ic:active{translate:0 -1px}
+.chan .chan-social{align-items:center}
+@media(prefers-reduced-motion:reduce){
+  .hub-ic,.hub-ic svg,.hub-ic::after{animation:none!important;transition:none}
+  .hub-ic:hover,.hub-ic:focus-visible{translate:none}
+  .hub-ic:hover svg,.hub-ic:focus-visible svg{scale:none;rotate:none}
+}
