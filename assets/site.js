@@ -283,7 +283,7 @@ else swap();window.addEventListener("load",swap);})();
       setCurtainName(names[a.getAttribute("data-page")]||""); destHref=href; navDone=false;
       try{sessionStorage.setItem("ifp-curtain","1")}catch(err){}try{window.name="ifp-curtain"}catch(err){}
       if(curtain)curtain.classList.add("leaving");
-      /* navigate once the panels have covered and the symbol has assembled */
+      /* navigate once the shards have covered and the symbol has assembled */
       navTimer=setTimeout(goNow,620);
       /* invisible failsafe only if navigation was blocked outright;
          never re-assign (that restarted slow loads mid-switch) */

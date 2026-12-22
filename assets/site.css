@@ -1676,39 +1676,53 @@ html.curtain-entry .curtain .brand-sym .lp{animation-fill-mode:backwards}
    span padding/opacity so they sit tight and stay visible after staggering */
 .curtain .cletter{opacity:1;padding:0}
 
-/* ===== curtain v2: layered wave panels, assembling symbol, masked letters =====
-   In (click, ~620ms to navigate): five teal-to-green panels with scalloped
-   wave edges sweep left to right with stagger, the symbol blades assemble
-   piece by piece over a glow burst + ring ripple, the destination name
-   rises letter by letter through masks, a sheen band crosses and sparkles
-   drift up. Out (destination page, ~580ms): panels peel back in reverse
-   order, letters mask out upward, and the symbol shrinks toward the header
-   logo position, fading as the real header logo is revealed. Click skips;
-   hard timeouts still remove the entry state, so it can never strand. */
+/* ===== curtain v3: diagonal glass shards, assembling symbol, masked letters =====
+   In (click, ~620ms to navigate): five slanted teal-to-green glass blades,
+   echoing the logo blades, sweep in with sharp staggered edges while the
+   symbol assembles piece by piece over a glow burst + ring ripple, the
+   destination name rises letter by letter through masks, a sheen band
+   crosses and sparkles drift up. Out (destination page, ~580ms): shards
+   peel back in reverse order, letters mask out upward, and the symbol
+   shrinks toward the header logo position, fading as the real header logo
+   is revealed. Click skips; hard timeouts still remove the entry state, so
+   it can never strand. */
 .curtain{background:transparent;transform:none;overflow:hidden;visibility:hidden}
 .curtain.leaving,html.curtain-entry .curtain{visibility:visible;animation:none}
-/* beat the inline head guard gradient: panels are the cover now, and the
+/* beat the inline head guard gradient: shards are the cover now, and the
    container must be transparent or the peel reveals flat colour */
 html.curtain-entry .curtain{background:transparent}
 /* entry container hides itself when the peel ends, timeouts or not */
 html.curtain-entry .curtain{animation:c-curtain-hide .01s linear .62s both}
 @keyframes c-curtain-hide{to{visibility:hidden;pointer-events:none}}
 .curtain>span{position:relative;z-index:5;opacity:1;animation:none!important}
-.c-panels{position:absolute;inset:0;z-index:1;transform:translateX(calc(var(--ctx,0)*6px));transition:transform .3s ease-out}
-.c-panel{position:absolute;top:0;height:100%;width:25%;left:calc(var(--pi)*18.75%);
-  z-index:calc(5 - var(--pi));border-radius:0 24% 24% 0/0 50% 50% 0;
-  background:linear-gradient(90deg,transparent 86%,rgba(255,255,255,.14) 97%,rgba(255,255,255,.02)),
-             linear-gradient(168deg,var(--c2),var(--c1) 58%,var(--c1));
-  box-shadow:-18px 0 30px rgba(3,18,20,.32),inset -1px 0 0 rgba(255,255,255,.16)}
-.c-panel:nth-child(1){--c1:#062124;--c2:#0B3438}
-.c-panel:nth-child(2){--c1:#0A3438;--c2:#0E4A4E}
-.c-panel:nth-child(3){--c1:#0B4A4E;--c2:#0C656B}
-.c-panel:nth-child(4){--c1:#07707B;--c2:#078F95}
-.c-panel:nth-child(5){--c1:#17856E;--c2:#239D83}
-.curtain.leaving .c-panel{animation:c-panel-in .44s cubic-bezier(.22,.85,.25,1) calc(var(--pi)*.03s) backwards}
-@keyframes c-panel-in{from{transform:translateX(-108vw)}to{transform:translateX(0)}}
-html.curtain-entry .c-panel{animation:c-panel-out .42s cubic-bezier(.55,.06,.35,1) calc(.03s + (4 - var(--pi))*.03s) both}
-@keyframes c-panel-out{from{transform:translateX(0)}to{transform:translateX(-108vw);visibility:hidden}}
+.c-shards{position:absolute;inset:0;z-index:1;--slant:min(17vh,22vw);
+  transform:translate(calc(var(--ctx,0)*5px),calc(var(--cty,0)*3px));transition:transform .3s ease-out}
+.c-shard{position:absolute;top:-6%;height:112%;width:calc(30vw + var(--slant));
+  left:calc(var(--pi)*20vw - 8vw);z-index:calc(5 - var(--pi));
+  clip-path:polygon(var(--slant) 0,100% 0,calc(100% - var(--slant)) 100%,0 100%);
+  background:linear-gradient(102deg,rgba(255,255,255,.20),rgba(255,255,255,.035) 24%,transparent 46%,rgba(2,24,27,.20) 82%,rgba(255,255,255,.14) 96%,rgba(255,255,255,.02)),
+             linear-gradient(164deg,var(--c2),var(--c1) 58%,var(--c1));
+  filter:drop-shadow(12px 0 18px rgba(2,20,22,.28));will-change:transform}
+/* the first blade squares off at the screen edge so no corner is left bare */
+.c-shard:first-child{clip-path:polygon(0 0,100% 0,calc(100% - var(--slant)) 100%,0 100%)}
+/* glass facet + bright cut edge, both parallel to the slanted seam */
+.c-shard::before,.c-shard::after{content:"";position:absolute;top:-2%;bottom:-2%;pointer-events:none;
+  transform:rotate(8deg);transform:rotate(atan2(var(--slant),112vh));transform-origin:center}
+.c-shard::before{right:calc(var(--slant)/2 + clamp(18px,3vw,44px));width:1px;
+  background:linear-gradient(180deg,transparent,rgba(220,255,244,.20) 22%,rgba(220,255,244,.06) 74%,transparent)}
+.c-shard::after{right:calc(var(--slant)/2 - 1px);width:2px;
+  background:linear-gradient(180deg,transparent,rgba(224,255,246,.58) 18%,rgba(224,255,246,.20) 72%,transparent)}
+.c-shard:nth-child(1){--c1:#04191D;--c2:#0A3036}
+.c-shard:nth-child(2){--c1:#082E34;--c2:#0D484E}
+.c-shard:nth-child(3){--c1:#0A454B;--c2:#0C646B}
+.c-shard:nth-child(4){--c1:#076873;--c2:#078F95}
+.c-shard:nth-child(5){--c1:#12806B;--c2:#239D83}
+.curtain.leaving .c-shard{animation:c-shard-in .46s cubic-bezier(.22,.85,.25,1) calc(var(--pi)*.035s) backwards}
+@keyframes c-shard-in{0%{transform:translate3d(-112vw,3.5vh,0)}
+  72%{transform:translate3d(1vw,-.35vh,0)}100%{transform:none}}
+html.curtain-entry .c-shard{animation:c-shard-out .44s cubic-bezier(.55,.06,.35,1) calc(.02s + (4 - var(--pi))*.035s) both}
+@keyframes c-shard-out{from{transform:none}
+  to{transform:translate3d(-112vw,-3.5vh,0);visibility:hidden}}
 .c-glow{position:absolute;inset:0;z-index:2;pointer-events:none;
   background:radial-gradient(circle at 50% 44%,rgba(121,210,189,.34),rgba(121,210,189,.08) 34%,transparent 58%)}
 .curtain.leaving .c-glow{animation:c-glow-in .6s ease-out backwards}
@@ -1766,16 +1780,17 @@ html.curtain-entry .curtain small{animation:c-small-out .32s ease-in both}
 html.curtain-entry .cletter{animation:c-letter-out .3s cubic-bezier(.55,.06,.35,1) calc(.02s + var(--li,0)*.014s) both}
 @keyframes c-letter-out{from{transform:none}to{transform:translateY(-112%) rotate(-4deg)}}
 @media(max-width:720px){
-  .c-panel{width:27%;left:calc(var(--pi)*18.25%)}
+  .c-shards{--slant:min(16vh,24vw)}
+  .c-shard{width:calc(31vw + var(--slant));left:calc(var(--pi)*20vw - 9vw)}
   @keyframes c-sym-home{0%{transform:translate(0,0) scale(1);opacity:1}
     68%{opacity:1}
     100%{transform:translate(calc(-50vw + 44px),calc(-50vh + 88px)) scale(.4);opacity:0}}
 }
-/* reduced motion: one simple sweep, no panels stagger, sparks or assembly */
+/* reduced motion: one simple sweep, no shard stagger, sparks or assembly */
 @media(prefers-reduced-motion:reduce){
   .c-glow,.c-sheen,.c-sparks,.curtain .c-burst,.curtain .c-ring{display:none!important}
-  .c-panels{transform:none!important;transition:none!important}
-  .curtain.leaving .c-panel,html.curtain-entry .c-panel{animation:none!important;transform:none!important}
+  .c-shards{transform:none!important;transition:none!important}
+  .curtain.leaving .c-shard,html.curtain-entry .c-shard{animation:none!important;transform:none!important}
   .curtain.leaving{animation:curtain-in .35s ease-out both!important}
   html.curtain-entry .curtain{animation:curtain-out .35s ease-in .05s both!important}
   .curtain.leaving .logo-stack .brand-sym .lp,html.curtain-entry .logo-stack .brand-sym .lp,
