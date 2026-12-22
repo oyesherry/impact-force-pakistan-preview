@@ -948,3 +948,160 @@ footer nav.foot-col{display:block;padding:0;margin:0}
   .hub-ic:hover,.hub-ic:focus-visible{translate:none}
   .hub-ic:hover svg,.hub-ic:focus-visible svg{scale:none;rotate:none}
 }
+
+/* ===== interactive batch: animated logo, magnetic controls, tilt cards,
+   hero parallax, scroll progress, counters, dept bars, tab ink, trail.
+   Transform and opacity only. Curtain timing (320 in, 430 swap, 380 out)
+   is untouched. Reduced motion switches every effect off at the end. */
+
+/* layered logo: five clipped copies of the upscaled symbol (four blades
+   plus the head dot) built by site.js, fanning from the bottom left pivot */
+.logo-stack{position:relative;display:block;width:42px;height:42px;flex:none;--fan:0;
+  transform:perspective(320px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));
+  transition:transform .45s var(--ease);
+  animation:brand-glow 2.9s ease-in-out 1s infinite alternate}
+@media(max-width:720px){.top .logo-stack{width:48px;height:48px}}
+@media(max-width:400px){.top .logo-stack{width:40px;height:40px}}
+.brand .logo-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;
+  border-radius:0;box-shadow:none;filter:none;animation:none;pointer-events:none;
+  transform-origin:16% 94%;transform:rotate(calc(var(--fan)*var(--k,0deg)));
+  transition:transform .55s cubic-bezier(.2,1.45,.3,1)}
+.brand:hover .logo-stack,.brand:focus-visible .logo-stack{--fan:1}
+.brand:hover .logo-stack img{transform:rotate(calc(var(--fan)*var(--k,0deg)))}
+.logo-stack .lp0{--k:-5deg;--bi:0;clip-path:polygon(16% 94%,0 26%,54% 0,63% 0)}
+.logo-stack .lp1{--k:-1.6deg;--bi:1;clip-path:polygon(16% 94%,63% 0,80% 24%,84% 32%)}
+.logo-stack .lp2{--k:2deg;--bi:2;clip-path:polygon(16% 94%,84% 32%,93% 54%,97% 62%)}
+.logo-stack .lp3{--k:5.5deg;--bi:3;clip-path:polygon(16% 94%,97% 62%,100% 82%,100% 100%,38% 100%)}
+.logo-stack .lp-dot{--k:-7deg;--bi:4;clip-path:circle(11.5% at 31% 24%)}
+.anim .logo-stack .lp{animation:blade-in .65s var(--ease) calc(.06s + var(--bi)*.09s) backwards,
+  lp-sway 3.8s ease-in-out calc(var(--bi)*.4s) infinite alternate}
+@keyframes blade-in{from{opacity:0;transform:rotate(-22deg) translate(-7%,12%)}}
+@keyframes lp-sway{from{rotate:-.55deg}to{rotate:.55deg}}
+.anim .logo-stack .lp-dot{animation:dot-pop .55s cubic-bezier(.2,1.7,.3,1) .52s backwards,
+  lp-sway 3.8s ease-in-out .8s infinite alternate}
+@keyframes dot-pop{from{opacity:0;scale:.1}}
+.logo-stack::before{content:"";position:absolute;inset:-46%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(121,210,189,.4),transparent 68%);
+  opacity:.35;transition:opacity .45s;animation:cc-breathe 2.9s ease-in-out infinite}
+.brand:hover .logo-stack::before,.brand:focus-visible .logo-stack::before{opacity:.95}
+.logo-stack.spin{animation:brand-glow 2.9s ease-in-out infinite alternate,logo-hop .62s var(--ease)}
+@keyframes logo-hop{0%{transform:perspective(320px) rotate(0) scale(1)}
+  38%{transform:perspective(320px) rotate(-15deg) translateY(-7px) scale(1.14)}
+  68%{transform:perspective(320px) rotate(9deg) translateY(1px) scale(1.04)}
+  100%{transform:perspective(320px) rotate(0) scale(1)}}
+/* curtain symbol: blades sweep as the curtain crosses, timing unchanged */
+.curtain .logo-stack{width:clamp(64px,9vw,96px);height:clamp(64px,9vw,96px);margin:0 auto 22px;
+  filter:brightness(0) invert(1) drop-shadow(0 12px 30px rgba(0,0,0,.35));animation:none}
+.curtain .logo-stack::before{display:none}
+.curtain .logo-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;
+  transform-origin:16% 94%;transform:rotate(calc(var(--fan)*var(--k,0deg)))}
+.curtain.leaving .logo-stack .lp{animation:blade-curtain .3s var(--ease) calc(var(--bi)*.035s) backwards}
+@keyframes blade-curtain{from{opacity:0;transform:rotate(-24deg) translate(-6%,10%)}}
+html.curtain-entry .logo-stack .lp{animation:blade-curtain-out .36s var(--ease) calc(.05s + var(--bi)*.03s) both}
+@keyframes blade-curtain-out{from{transform:rotate(0)}to{transform:rotate(calc(var(--k,0deg)*1.7))}}
+
+/* scroll progress + back to top */
+.scroll-progress{position:fixed;top:env(safe-area-inset-top,0px);left:0;width:100%;height:3px;z-index:80;
+  pointer-events:none;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,#078F95,#79D2BD 60%,#239D83);
+  box-shadow:0 1px 10px rgba(121,210,189,.55)}
+.back-top{position:fixed;right:18px;z-index:70;width:52px;height:52px;border-radius:50%;
+  bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:none;place-items:center;cursor:pointer;color:var(--mint);
+  background:rgba(15,38,40,.78);border:1px solid rgba(121,210,189,.45);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 14px 34px rgba(0,0,0,.45);
+  opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;
+  transition:opacity .4s var(--ease),transform .4s var(--ease),border-color .3s}
+.back-top img{width:30px;height:30px;object-fit:contain;transition:transform .45s var(--ease);
+  filter:drop-shadow(0 2px 8px rgba(121,210,189,.6))}
+.back-top.show{display:grid;opacity:1;transform:none;pointer-events:auto;animation:back-top-in .45s var(--ease)}
+@keyframes back-top-in{from{opacity:0;transform:translateY(16px) scale(.9)}}
+.back-top:hover{border-color:var(--mint);transform:translateY(-3px)}
+.back-top:hover img{transform:rotate(-12deg) scale(1.12)}
+.back-top:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+/* magnetic buttons + click ripple */
+.btn{position:relative;overflow:hidden}
+.btn.mag{transition:transform .22s ease-out,box-shadow .3s,background .3s,border-color .3s,color .3s}
+.hub-ic.mag{transition:translate .2s ease-out,color .3s,border-color .35s,box-shadow .35s}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle,rgba(121,210,189,.55),rgba(7,143,149,.25) 55%,transparent 70%);
+  transform:translate(-50%,-50%) scale(0);animation:ripple .65s ease-out forwards}
+@keyframes ripple{to{transform:translate(-50%,-50%) scale(1);opacity:0}}
+
+/* 3D tilt cards with cursor glare */
+.card,.bn,.dn,.feat,.archive-card,.lead-row{overflow:hidden}
+.dn,.archive-card,.drow{transition:transform .4s var(--ease),border-color .3s,box-shadow .4s}
+.glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;opacity:0;
+  background:radial-gradient(430px circle at var(--gx,50%) var(--gy,50%),rgba(217,246,236,.15),transparent 46%);
+  transition:opacity .35s}
+.tilt{position:relative}
+.tilt:hover .glare{opacity:1}
+.page .tilting{transition:transform .13s ease-out,border-color .3s,box-shadow .3s!important;transition-delay:0s!important}
+.page .tilt-return{transition:transform .5s var(--ease),border-color .3s,box-shadow .4s!important;transition-delay:0s!important}
+.card:hover img.portrait,.card:focus-visible img.portrait{transform:scale(1.15) rotate(-1.2deg)}
+.card:hover .in,.card:focus-visible .in{transform:scale(1.24) rotate(-4deg)}
+.lead-photo img{transition:transform .6s var(--ease)}
+.lead-row:hover .lead-photo img{transform:scale(1.14)}
+
+/* hero poster parallax layers + headline letter reaction */
+.hero-visual img{transition:transform .55s var(--ease);will-change:transform}
+.hv-chip{transition:transform .55s var(--ease)}
+.hero h1 .mask,.amb-h1 .mask{padding-top:.09em;margin-top:-.09em}
+.hw{display:inline-block;white-space:nowrap}
+.hl{display:inline-block;transition:transform .38s var(--ease),color .38s}
+.hl.pop{transform:translateY(-.1em) rotate(-3.5deg);color:var(--mint)}
+.hl.pop2{transform:translateY(-.05em) rotate(-1.5deg);color:#BDEBDD}
+
+/* department bars: fill grows into view, full on hover or expand */
+.dept-bar{display:block;height:3px;border-radius:99px;background:rgba(255,255,255,.09);
+  margin-top:14px;overflow:hidden;grid-column:1/-1}
+.dept-bar i{display:block;height:100%;border-radius:inherit;transform-origin:left;transform:scaleX(0);
+  background:linear-gradient(90deg,#078F95,#79D2BD);transition:transform .95s var(--ease)}
+.dept-bar.in i{transform:scaleX(var(--fill,.4))}
+.drow:hover .dept-bar i,.dn:hover .dept-bar i,.dn[aria-expanded="true"] .dept-bar i{transform:scaleX(1)}
+.drow:hover h3{color:var(--mint)}
+.drow h3{transition:color .3s}
+.dn[aria-expanded="true"] .mem{animation:mem-in .45s var(--ease)}
+@keyframes mem-in{from{opacity:0;transform:translateY(-7px)}}
+.dn .pl{transition:transform .4s var(--ease)}
+
+/* event day tabs: sliding ink underline */
+.days{position:relative;padding-bottom:12px}
+.day-ink{position:absolute;bottom:3px;left:0;width:0;height:3px;border-radius:99px;pointer-events:none;
+  background:linear-gradient(90deg,#078F95,#79D2BD);box-shadow:0 2px 12px rgba(121,210,189,.6);
+  transition:left .48s var(--ease),width .48s var(--ease),opacity .3s;opacity:0}
+.day:hover{transform:translateY(-2px)}
+.day[aria-selected="true"]{box-shadow:0 12px 28px rgba(7,143,149,.35)}
+
+/* cursor trail dots (companion sparkles already exist) */
+.cc-trail{position:fixed;left:0;top:0;width:9px;height:9px;border-radius:50%;pointer-events:none;z-index:148;
+  background:radial-gradient(circle,rgba(217,246,236,.9),rgba(121,210,189,.55) 55%,transparent 75%);
+  will-change:transform,opacity}
+
+@media print{.scroll-progress,.back-top,.cc-trail{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+  .logo-stack,.logo-stack .lp,.logo-stack::before,.curtain .logo-stack .lp,
+  html.curtain-entry .logo-stack .lp{animation:none!important}
+  .logo-stack,.brand .logo-stack img,.back-top,.back-top img,.btn.mag,.hub-ic.mag,
+  .hero-visual img,.hv-chip,.hl,.dept-bar i,.day-ink,.glare{transition:none!important}
+  .brand:hover .logo-stack,.brand:focus-visible .logo-stack{--fan:0}
+  .logo-stack{transform:none}
+  .hl.pop,.hl.pop2{transform:none;color:inherit}
+  .dept-bar i{transform:scaleX(var(--fill,.4))}
+  .cc-trail,.ripple{display:none!important}
+  .back-top:hover{transform:none}
+}
+/* the anim-done failsafe clears clip-path on brand images; blade pieces
+   must keep theirs or every piece shows the whole symbol */
+.anim-done .logo-stack .lp0{clip-path:polygon(16% 94%,0 26%,54% 0,63% 0)!important}
+.anim-done .logo-stack .lp1{clip-path:polygon(16% 94%,63% 0,80% 24%,84% 32%)!important}
+.anim-done .logo-stack .lp2{clip-path:polygon(16% 94%,84% 32%,93% 54%,97% 62%)!important}
+.anim-done .logo-stack .lp3{clip-path:polygon(16% 94%,97% 62%,100% 82%,100% 100%,38% 100%)!important}
+.anim-done .logo-stack .lp-dot{clip-path:circle(11.5% at 31% 24%)!important}
+/* stack is a span inside .brand, so the wordmark logoin rule would pin its
+   transform; the stack keeps its own glow and tilt instead */
+.brand>.logo-stack{animation:brand-glow 2.9s ease-in-out 1s infinite alternate}
+.brand>.logo-stack.spin{animation:brand-glow 2.9s ease-in-out infinite alternate,logo-hop .62s var(--ease)}
+@media(prefers-reduced-motion:reduce){.brand>.logo-stack,.brand>.logo-stack.spin{animation:none!important}}
