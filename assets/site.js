@@ -8,31 +8,31 @@
   var D={
     "Executive":{d:"The president, vice presidents and general secretary set direction and keep every department aligned.",l:["President: Muhammad Dilshad","VPs: Maham Arshad, Shaharyar","General Secretary: Abeera Azhar"],hide:true},
     "Volunteer Management":{d:"Oversees all the other departments, and recruits, coordinates and supports the volunteers behind each initiative.",l:["Head: Ayan Ali"]},
-    "Marketing":{d:"Promotes our initiatives, grows our audience and keeps the message consistent.",l:["Head: Haseeb Tariq","Co-Heads: Ahmed Amir, Hafsa Fakher"]},
-    "Operations":{d:"Plans and runs events and day-to-day activity so everything happens on time.",l:["Head: Hashim Rasool","Co-Head: Aliza Noor"]},
+    "Marketing":{d:"Promotes our initiatives, grows our audience and keeps the message consistent.",l:["Head: Haseeb Tariq","Co Heads: Ahmed Amir, Hafsa Fakher"]},
+    "Operations":{d:"Plans and runs events and daily activity so everything happens on time.",l:["Head: Hashim Rasool","Co Head: Aliza Noor"]},
     "Partnerships":{d:"Builds and keeps collaborations with organizations and partners.",l:["Head: Muhammad Hamza"]},
-    "Documentation":{d:"Keeps accurate records, reports and event documentation.",l:["Head: Khola Nadeem","Co-Head: Zoya Khokhar"]},
+    "Documentation":{d:"Keeps accurate records, reports and event documentation.",l:["Head: Khola Nadeem","Co Head: Zoya Khokhar"]},
     "Media":{d:"Looks after our media presence, visuals and creative output.",l:["Head: Innayah Azam"]},
     "Decor":{d:"Plans how stages and event spaces are styled and coordinates setup with the team.",l:["Head: Asra Saif"]},
-    "Registration":{d:"Coordinates sign-ups, attendee lists and check-in on event day.",l:["Head: Hafsa Sheraz"]}
+    "Registration":{d:"Coordinates signups, attendee lists and check in on event day.",l:["Head: Hafsa Sheraz"]}
   };
   var M=[
-    {n:"Muhammad Dilshad",r:"President",dep:"Executive",tree:1,t:"Sets the direction for the 2026\u201327 tenure.",b:"Muhammad leads Impact Force Pakistan for the 2026\u201327 tenure, drawing on experience in team management and event coordination, including See Pakistan, the Change Makers Summit and Startup Bazar."},
-    {n:"Maham Arshad",r:"Vice President",dep:"Executive",tree:1,t:"Keeps departments connected and members supported.",b:"Maham looks after the people side of the tenure \u2014 checking in with department heads, surfacing members\u2019 concerns early, and making sure no team is left working in isolation."},
-    {n:"Shaharyar",r:"Vice President",dep:"Executive",tree:1,img:"vp-shaharyar.jpg",t:"Turns plans into delivered initiatives and growth.",b:"Shaharyar drives the tenure\u2019s initiatives from plan to delivery \u2014 coordinating event execution, supporting partnerships, and pushing Impact Force Pakistan\u2019s growth across campus."},
+    {n:"Muhammad Dilshad",r:"President",dep:"Executive",tree:1,t:"Sets the direction for the 2026/27 tenure.",b:"Muhammad leads Impact Force Pakistan for the 2026/27 tenure, drawing on experience in team management and event coordination, including See Pakistan, the Change Makers Summit and Startup Bazar."},
+    {n:"Maham Arshad",r:"Vice President",dep:"Executive",tree:1,t:"Keeps departments connected and members supported.",b:"Maham looks after the people side of the tenure, checking in with department heads, surfacing members\u2019 concerns early, and making sure no team is left working in isolation."},
+    {n:"Shaharyar",r:"Vice President",dep:"Executive",tree:1,img:"vp-shaharyar.jpg",t:"Drives execution, delivery and growth across campus.",b:"Shaharyar gets initiatives delivered, coordinating event execution, supporting partnerships, and pushing Impact Force Pakistan\u2019s growth across campus."},
     {n:"Abeera Azhar",r:"General Secretary",dep:"Executive",tree:1,t:"Keeps coordination, records and communication aligned.",b:"Abeera keeps the team coordinated and organized, managing communication so every initiative runs smoothly and is properly recorded."},
     {n:"Ayan Ali",r:"Head",dep:"Volunteer Management",tree:1,t:"Oversees all departments and the volunteer team.",b:"Ayan oversees all other departments and leads volunteer recruitment and coordination, with experience as a team lead at multiple events."},
-    {n:"Haseeb Tariq",r:"Head",dep:"Marketing",tree:1,t:"Leads promotion, audience growth and messaging.",b:"Haseeb leads Marketing, bringing six months of experience as a Marketing Team Lead at a USA-based company to growing the audience and keeping messaging consistent."},
-    {n:"Ahmed Amir",r:"Co-Head",dep:"Marketing",tree:1,t:"Supports campaigns, content and outreach.",b:"Ahmed supports Marketing campaigns and outreach, having led multiple events in school and college and been associated with The Innovation Hub for almost a year."},
-    {n:"Hafsa Fakher",r:"Co-Head",dep:"Marketing",tree:1,t:"Supports campaigns, content and outreach.",b:"Hafsa supports Marketing campaigns and outreach, helping promote initiatives and keep the team\u2019s message consistent across every channel."},
-    {n:"Hashim Rasool",r:"Head",dep:"Operations",tree:1,t:"Plans events and day-to-day activity.",b:"Hashim leads Operations, planning and running events and day-to-day activity, with experience organizing multiple events during A Levels."},
-    {n:"Aliza Noor",r:"Co-Head",dep:"Operations",tree:1,t:"Supports event planning and coordination.",b:"Aliza supports Operations with experience in event management, planning and coordination, helping everything happen on time."},
+    {n:"Haseeb Tariq",r:"Head",dep:"Marketing",tree:1,t:"Leads promotion, audience growth and messaging.",b:"Haseeb leads Marketing, bringing six months of experience as a Marketing Team Lead at a company based in the USA to growing the audience and keeping messaging consistent."},
+    {n:"Ahmed Amir",r:"Co Head",dep:"Marketing",tree:1,t:"Supports campaigns, content and outreach.",b:"Ahmed supports Marketing campaigns and outreach, having led multiple events in school and college and been associated with The Innovation Hub for almost a year."},
+    {n:"Hafsa Fakher",r:"Co Head",dep:"Marketing",tree:1,t:"Supports campaigns, content and outreach.",b:"Hafsa supports Marketing campaigns and outreach, helping promote initiatives and keep the team\u2019s message consistent across every channel."},
+    {n:"Hashim Rasool",r:"Head",dep:"Operations",tree:1,t:"Plans events and daily activity.",b:"Hashim leads Operations, planning and running events and daily activity, with experience organizing multiple events during A Levels."},
+    {n:"Aliza Noor",r:"Co Head",dep:"Operations",tree:1,t:"Supports event planning and coordination.",b:"Aliza supports Operations with experience in event management, planning and coordination, helping everything happen on time."},
     {n:"Muhammad Hamza",r:"Head",dep:"Partnerships",tree:1,t:"Builds collaborations with organizations and partners.",b:"Muhammad leads Partnerships, building strong collaborations with organizations and partners, with experience in event management and team coordination."},
     {n:"Khola Nadeem",r:"Head",dep:"Documentation",tree:1,t:"Keeps records, reports and documentation accurate.",b:"Khola leads Documentation, keeping accurate records, reports and event documentation so every initiative is properly recorded."},
-    {n:"Zoya Khokhar",r:"Co-Head",dep:"Documentation",tree:1,t:"Supports records, reports and documentation.",b:"Zoya supports Documentation with skills in organization and team coordination, focused on maintaining accurate records and reports."},
+    {n:"Zoya Khokhar",r:"Co Head",dep:"Documentation",tree:1,t:"Supports records, reports and documentation.",b:"Zoya supports Documentation with skills in organization and team coordination, focused on maintaining accurate records and reports."},
     {n:"Innayah Azam",r:"Head",dep:"Media",tree:1,t:"Leads media presence, visuals and creative output.",b:"Innayah leads Media, looking after the team\u2019s media presence, visuals and creative output with a focus on positive results."},
     {n:"Asra Saif",r:"Head",dep:"Decor",tree:1,t:"Styles stages and event spaces.",b:"Asra leads Decor, planning how stages and event spaces are styled and coordinating setup with the team."},
-    {n:"Hafsa Sheraz",r:"Head",dep:"Registration",tree:1,t:"Coordinates sign-ups, lists and check-in.",b:"Hafsa leads Registration, coordinating sign-ups, attendee lists and check-in on event day."}
+    {n:"Hafsa Sheraz",r:"Head",dep:"Registration",tree:1,t:"Coordinates signups, lists and check in.",b:"Hafsa leads Registration, coordinating signups, attendee lists and check in on event day."}
   ];
   function role(p){return p.dep==="Executive"?p.r:p.r+" • "+p.dep}
   function ini(n){var a=n.split(" ");return(a[0][0]+(a.length>1?a[a.length-1][0]:"")).toUpperCase()}
@@ -264,31 +264,31 @@
   /* entrepreneurship week schedule */
   var DAYS=[
     {k:"Mon",n:16,full:"Monday 16 November 2026",s:[
-      ["Startup Bazar","","09:00 AM \u2013 05:00 PM"],
-      ["Elevate X Startup Championship 2026","","09:00 AM \u2013 01:00 PM"],
-      ["Junior Bazar","","09:00 AM \u2013 05:00 PM"],
-      ["SMEs Franchise Expo","","09:00 AM \u2013 05:00 PM"]]},
+      ["Startup Bazar","","09:00 AM to 05:00 PM"],
+      ["Elevate X Startup Championship 2026","","09:00 AM to 01:00 PM"],
+      ["Junior Bazar","","09:00 AM to 05:00 PM"],
+      ["SMEs Franchise Expo","","09:00 AM to 05:00 PM"]]},
     {k:"Tue",n:17,full:"Tuesday 17 November 2026",s:[
-      ["Startup Bazar","","09:00 AM \u2013 05:00 PM"],
-      ["Junior Bazar","","09:00 AM \u2013 05:00 PM"],
-      ["SMEs Franchise Expo","","09:00 AM \u2013 05:00 PM"],
-      ["Startup Clinics","","10:00 AM \u2013 12:00 PM"],
-      ["Workshop 01 for School Students","Eco Pencil Workshop","09:00 AM \u2013 11:00 AM"],
-      ["Workshop 02 for School Students","Clay Art","11:00 AM \u2013 01:00 PM"]]},
+      ["Startup Bazar","","09:00 AM to 05:00 PM"],
+      ["Junior Bazar","","09:00 AM to 05:00 PM"],
+      ["SMEs Franchise Expo","","09:00 AM to 05:00 PM"],
+      ["Startup Clinics","","10:00 AM to 12:00 PM"],
+      ["Workshop 01 for School Students","Eco Pencil Workshop","09:00 AM to 11:00 AM"],
+      ["Workshop 02 for School Students","Clay Art","11:00 AM to 01:00 PM"]]},
     {k:"Wed",n:18,full:"Wednesday 18 November 2026",s:[
-      ["Startup Bazar","","09:00 AM \u2013 05:00 PM"],
-      ["Junior Bazar","","09:00 AM \u2013 05:00 PM"],
-      ["SMEs Franchise Expo","","09:00 AM \u2013 12:00 PM"],
-      ["Elevate X Startup Championship","Final Round","09:00 AM \u2013 12:00 PM"],
-      ["Workshop 3 for School Students","Crochet","09:00 AM \u2013 11:00 AM"]]},
+      ["Startup Bazar","","09:00 AM to 05:00 PM"],
+      ["Junior Bazar","","09:00 AM to 05:00 PM"],
+      ["SMEs Franchise Expo","","09:00 AM to 12:00 PM"],
+      ["Elevate X Startup Championship","Final Round","09:00 AM to 12:00 PM"],
+      ["Workshop 3 for School Students","Crochet","09:00 AM to 11:00 AM"]]},
     {k:"Thu",n:19,full:"Thursday 19 November 2026",s:[
-      ["Startup Bazar","","09:00 AM \u2013 05:00 PM"],
-      ["Junior Bazar","","09:00 AM \u2013 12:00 PM"],
-      ["E-commerce Bootcamp","","09:00 AM \u2013 12:00 PM"]]},
+      ["Startup Bazar","","09:00 AM to 05:00 PM"],
+      ["Junior Bazar","","09:00 AM to 12:00 PM"],
+      ["Ecommerce Bootcamp","","09:00 AM to 12:00 PM"]]},
     {k:"Fri",n:20,full:"Friday 20 November 2026",s:[
-      ["Change Makers Summit","","09:00 AM \u2013 03:00 PM"],
-      ["Inauguration of The Innovation Hub\u2019s Expanded Facility","","03:00 PM \u2013 03:30 PM"],
-      ["CEO Huddle & Closing Ceremony","","03:30 PM \u2013 05:00 PM"]]}
+      ["Change Makers Summit","","09:00 AM to 03:00 PM"],
+      ["Inauguration of The Innovation Hub\u2019s Expanded Facility","","03:00 PM to 03:30 PM"],
+      ["CEO Huddle & Closing Ceremony","","03:30 PM to 05:00 PM"]]}
   ];
   var daysEl=document.getElementById("days"),dayCard=document.getElementById("daycard");
   function showDay(i){
@@ -334,12 +334,12 @@
     setText("home-ev-kicker",done?"Events \u00b7 Recently completed":"Events");
     setText("home-ev-cta",done?"See the week\u2019s schedule \u2192":"See the schedule \u2192");
     var evNote=document.getElementById("ev-note");if(evNote)evNote.textContent=done
-      ?"Entrepreneurship Week ran 16\u201320 November 2026. The schedule above is kept as the record of the week."
+      ?"Entrepreneurship Week ran 16 to 20 November 2026. The schedule above is kept as the record of the week."
       :"Times and sessions are taken from the official schedule and may change. Check with the organizers before attending.";
     if(!done&&document.getElementById("archive-title")){
       document.getElementById("archive-title").innerHTML='Case studies, <span class="serif">after the week</span>';
       document.getElementById("archive-pill").textContent=status;
-      document.getElementById("archive-text").textContent="Once Entrepreneurship Week wraps up, this archive will keep its schedule, highlights and verified outcomes as the first case study of the 2026\u201327 tenure.";
+      document.getElementById("archive-text").textContent="Once Entrepreneurship Week wraps up, this archive will keep its schedule, highlights and verified outcomes as the first case study of the 2026/27 tenure.";
     }
     if(daysEl&&dayCard)showDay(sel);
   })();
@@ -360,7 +360,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-inquiry]"),function(a){
       a.addEventListener("click",function(){
         fields.type.value=a.getAttribute("data-inquiry");saveDraft();
-        status.textContent="Inquiry type set to \u201c"+fields.type.value+"\u201d \u2014 add your name and message, then copy.";
+        status.textContent="Inquiry type set to \u201c"+fields.type.value+"\u201d. Add your name and message, then copy.";
       });
     });
     document.getElementById("inq-clear").addEventListener("click",function(){
@@ -375,16 +375,16 @@
       var lines=["Assalamualaikum, I\u2019m "+fields.name.value.trim()+(fields.org.value.trim()?" from "+fields.org.value.trim():"")+".",
         "Inquiry: "+fields.type.value,"",fields.message.value.trim()];
       if(fields.contact.value.trim())lines.push("","You can reach me at: "+fields.contact.value.trim());
-      lines.push("","\u2014 Sent via the Impact Force Pakistan website");
+      lines.push("","Sent via the Impact Force Pakistan website");
       var text=lines.join("\n");
-      function done(){status.textContent="Copied \u2014 paste it into WhatsApp, email, or whichever channel the team shared with you."}
+      function done(){status.textContent="Copied. Paste it into WhatsApp, email, or whichever channel the team shared with you."}
       if(navigator.clipboard&&navigator.clipboard.writeText){
         navigator.clipboard.writeText(text).then(done,function(){fallback()});
       }else fallback();
       function fallback(){
         var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
         document.body.appendChild(ta);ta.select();
-        try{document.execCommand("copy");done()}catch(err){status.textContent="Copy was blocked by the browser \u2014 select your message text and copy it manually."}
+        try{document.execCommand("copy");done()}catch(err){status.textContent="Copy was blocked by the browser. Select your message text and copy it manually."}
         document.body.removeChild(ta);
       }
     });
