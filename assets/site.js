@@ -675,7 +675,7 @@
 
   /* magnetic pull, tilt with glare, hero parallax and the teal trail share
      one rAF throttled pointermove, delegated so redrawn team cards work */
-  var MAG=".btn,.hub-ic",TILT=".card,.bn,.dn,.feat,.tease,.archive-card,.lead-row";
+  var MAG=".btn,.hub-ic",TILT=".card,.bn,.feat,.tease,.archive-card,.lead-row";
   var curMag=null,curTilt=null,lastEvent=null,moveQueued=false;
   var trailX=0,trailY=0,trailCount=0;
 
