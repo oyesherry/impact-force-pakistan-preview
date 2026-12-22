@@ -2033,3 +2033,31 @@ html.curtain-entry .cletter{animation:c-letter-out .3s cubic-bezier(.55,.06,.35,
   .lead-row:hover{padding-left:18px}
   .hub-ic:hover{translate:none}
 }
+
+/* ===== curtain v4: ONE single colour =====
+   Every shard is the exact same solid deep teal. No gradient, no
+   per-shard tint, no facet or edge lines, and no glow, sheen, spark
+   or burst overlay tinting the panel. The shards still sweep and peel
+   with their staggered motion, the symbol still assembles and the
+   destination letters still rise, but when the curtain is closed it
+   is one seamless solid sheet of a single colour on every page. */
+:root{--curtain-solid:#0A454B}
+.curtain,html.curtain-entry .curtain{background:transparent}
+.c-shard,
+.c-shard:nth-child(1),.c-shard:nth-child(2),.c-shard:nth-child(3),
+.c-shard:nth-child(4),.c-shard:nth-child(5){
+  --c1:#0A454B;--c2:#0A454B;
+  background:#0A454B!important;
+  background-image:none!important;
+  filter:none!important;
+  box-shadow:none!important;
+  border:0!important;
+  outline:0!important}
+.c-shard::before,.c-shard::after{
+  content:none!important;display:none!important;background:none!important}
+.c-glow,.c-sheen,.c-sparks,
+.curtain .c-burst,.curtain .c-ring,.curtain .c-ring2{display:none!important}
+.curtain .brand-sym{filter:none!important}
+.curtain .brand-sym path,.curtain .brand-sym circle{fill:#fff!important}
+.curtain span{text-shadow:none!important}
+.curtain small{color:#fff!important}
