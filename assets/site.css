@@ -780,7 +780,7 @@ html.curtain-entry .curtain>span{animation:curtain-label-out .2s .06s both}
 
 /* reveal on scroll */
 .anim .rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
-".anim .rv.in{opacity:1;transform:none}
+.anim .rv.in{opacity:1;transform:none}
 /* no-strand fallback: forwards-only, so it never delays the normal
    IntersectionObserver reveal; it only rescues elements the observer
    never fired for (non-scrolling frames), guaranteeing visibility */
@@ -817,4 +817,67 @@ html.curtain-entry .curtain>span{animation:curtain-label-out .2s .06s both}
 @media(hover:hover){
  .card .rl2{opacity:0;transform:translateY(4px);transition:opacity .35s var(--ease),transform .35s var(--ease)}
  .card:hover .rl2,.card:focus-visible .rl2{opacity:1;transform:none}
+}
+
+/* ===== logo animation system (all 7 pages, shared) =====
+   Entrance keeps the published logoin timing (.9s, same easing) and adds a
+   left-to-right clip sweep + a soft shine pass. Idle is a slow float with
+   breathing glow. Hover tilts/scales the wrapper (the img keeps floating).
+   Nothing here touches page-switch timing, and every entrance ends at full
+   opacity with fill both, so a logo can never strand invisible. */
+.logo-anim{position:relative;border-radius:14px;transition:transform .55s var(--ease),filter .55s var(--ease)}
+.logo-anim::after{content:"";position:absolute;inset:-24% -6%;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(105deg,transparent 38%,rgba(217,246,236,.38) 50%,transparent 62%);
+  mix-blend-mode:screen;opacity:0;transform:translateX(-130%) skewX(-12deg);
+  animation:logo-shine 1.15s var(--ease) .45s both}
+@keyframes logo-shine{0%{opacity:0;transform:translateX(-130%) skewX(-12deg)}
+  25%{opacity:1}100%{opacity:0;transform:translateX(130%) skewX(-12deg)}}
+@keyframes logo-sweep{from{clip-path:inset(-12% 104% -12% -4%)}to{clip-path:inset(-12% -4% -12% -4%)}}
+@keyframes logo-float-tih{from{transform:translateY(0);filter:drop-shadow(0 4px 14px rgba(80,170,255,.34))}
+  to{transform:translateY(-4px);filter:drop-shadow(0 10px 24px rgba(80,170,255,.55))}}
+@keyframes logo-float-uol{from{transform:translateY(0);filter:drop-shadow(0 4px 14px rgba(230,215,180,.22))}
+  to{transform:translateY(-4px);filter:drop-shadow(0 10px 24px rgba(230,215,180,.42))}}
+.tih-logo{animation:logoin .9s var(--ease) both,logo-sweep .9s var(--ease) both,logo-float-tih 3.4s ease-in-out 1.05s infinite alternate}
+.uol-logo{animation:logoin .9s var(--ease) .12s both,logo-sweep .9s var(--ease) .12s both,logo-float-uol 3.4s ease-in-out 1.25s infinite alternate}
+.logo-anim.tih-wrap:hover{transform:translateY(-3px) rotate(-1.6deg) scale(1.045);filter:drop-shadow(0 14px 28px rgba(80,170,255,.35))}
+.logo-anim.uol-wrap:hover{transform:translateY(-3px) rotate(1.6deg) scale(1.045);filter:drop-shadow(0 14px 28px rgba(230,215,180,.3))}
+.partner-lockup i{transform-origin:center;animation:lockup-divider .8s var(--ease) .3s both}
+@keyframes lockup-divider{from{transform:scaleY(0);opacity:0}to{transform:scaleY(1);opacity:1}}
+/* header symbol: same logoin entrance, then glow breathing (filter only,
+   so the hover rotate/scale transform stays free) */
+@keyframes brand-glow{from{filter:drop-shadow(0 4px 12px rgba(121,210,189,.38))}
+  to{filter:drop-shadow(0 6px 20px rgba(121,210,189,.72))}}
+.brand img{animation:logoin .9s var(--ease) both,brand-glow 2.9s ease-in-out 1s infinite alternate}
+.brand:hover img{transform:rotate(-8deg) scale(1.12)}
+.brand:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:12px}
+/* curtain symbol breathes gently while the curtain crosses (timing unchanged) */
+.curtain.leaving .csym{animation:csym-pulse .9s ease-in-out both}
+@keyframes csym-pulse{0%{transform:scale(.92)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+/* no-strand failsafe: if animations are paused, logos still show */
+.anim-done .tih-logo,.anim-done .uol-logo,.anim-done .brand img,.anim-done .brand span{opacity:1!important;clip-path:none!important}
+.anim-done .logo-anim::after{display:none}
+
+/* focus-visible: one clear mint ring everywhere */
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.menu a:focus-visible,.btn:focus-visible,.f:focus-visible,.day:focus-visible,.sclose:focus-visible,.burger:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.card:focus-visible,.lead-row:focus-visible,.dn:focus-visible,.feat:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-color:rgba(121,210,189,.7)}
+.search:focus-within{border-color:var(--mint);box-shadow:0 0 0 3px rgba(121,210,189,.22)}
+
+/* 360px safeguards: lockups and chips never push the page sideways */
+@media(max-width:400px){
+  .brand img{width:40px;height:40px}
+  .brand span{font-size:15px}
+  .partner-lockup{gap:10px;flex-wrap:wrap}
+  .tih-logo{height:62px}.uol-logo{height:44px}
+  .tih-logo.sm{height:48px}.uol-logo.sm{height:35px}
+  .hero-lockup i{height:24px}
+  .hv-chip{font-size:11.5px;padding:7px 10px;gap:7px}
+  .hv-chip b{font-size:16px}
+  .feat-date b{font-size:34px}
+}
+@media(prefers-reduced-motion:reduce){
+  .tih-logo,.uol-logo,.brand img,.brand span,.partner-lockup i,.curtain.leaving .csym{animation:none!important}
+  .logo-anim::after{display:none}
+  .logo-anim,.brand img{transition:none}
+  .logo-anim:hover,.brand:hover img{transform:none}
 }
