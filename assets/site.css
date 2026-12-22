@@ -2149,3 +2149,47 @@ html.curtain-entry .cletter{animation:c-letter-out .3s cubic-bezier(.55,.06,.35,
   .curtain .c-burst,.curtain .c-ring,.curtain .c-ring2{display:none!important}
   .c-shard{filter:none!important}
 }
+
+/* ===== curtain v7: SINGLE solid colour, flat #078F95 =====
+   One flat original blue on every shard. No gradient, no per-shard
+   tint, no seam shadow, no glow/burst/spark tint. Glass reads only
+   from the white facet/cut-edge lines and the passing white sheen.
+   Closed curtain samples as one RGB everywhere off the edge lines. */
+:root{--curtain-solid:#078F95}
+/* container stays transparent so shards sweep/peel over the page;
+   the shards themselves are the single solid colour */
+.curtain,html.curtain-entry .curtain{background:transparent!important;background-image:none!important}
+.c-shard,
+.c-shard:nth-child(1),.c-shard:nth-child(2),.c-shard:nth-child(3),
+.c-shard:nth-child(4),.c-shard:nth-child(5){
+  --c1:#078F95;--c2:#078F95;
+  background:#078F95!important;
+  background-color:#078F95!important;
+  background-image:none!important;
+  background-size:auto!important;
+  background-position:0 0!important;
+  filter:none!important;
+  box-shadow:none!important;
+  border:0!important;
+  outline:0!important}
+.c-shard::before,.c-shard::after{content:""!important;display:block!important}
+.c-shard::before{
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.28) 22%,rgba(255,255,255,.08) 74%,transparent)!important}
+.c-shard::after{
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.65) 18%,rgba(255,255,255,.22) 72%,transparent)!important}
+.c-glow,.c-sparks,
+.curtain .c-burst{display:none!important}
+.c-sheen{display:block!important;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.06) 32%,rgba(255,255,255,.26) 50%,rgba(255,255,255,.06) 68%,transparent)!important}
+.curtain .c-ring,.curtain .c-ring2{display:block!important}
+.curtain .c-ring{border-color:rgba(255,255,255,.7)!important;background:none!important}
+.curtain .c-ring2{border-color:rgba(255,255,255,.45)!important;background:none!important}
+.curtain .brand-sym{filter:drop-shadow(0 14px 34px rgba(2,26,30,.45))!important}
+.curtain .brand-sym path,.curtain .brand-sym circle{fill:#fff!important}
+.curtain span{text-shadow:0 10px 40px rgba(2,26,30,.35)!important}
+.curtain small{color:rgba(255,255,255,.92)!important}
+@media(prefers-reduced-motion:reduce){
+  .c-glow,.c-sheen,.c-sparks,
+  .curtain .c-burst,.curtain .c-ring,.curtain .c-ring2{display:none!important}
+  .c-shard{filter:none!important}
+}
