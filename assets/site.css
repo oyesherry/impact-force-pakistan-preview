@@ -656,11 +656,11 @@ body{padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px
     68%{transform:translateY(-2.2px) rotate(-3deg)}
     85%{transform:translateY(.4px) rotate(-8deg)}
   }
-  .cursor-companion svg{display:block;width:100%;height:100%;position:relative;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45)) drop-shadow(0 0 6px rgba(121,210,189,.55));transition:filter .3s ease}
+  .cursor-companion .cc-symbol{object-fit:contain;display:block;width:100%;height:100%;position:relative;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45)) drop-shadow(0 0 6px rgba(121,210,189,.55));transition:filter .3s ease}
   .cursor-companion.on{opacity:.97}
   .cursor-companion.hot::before{animation-duration:1.3s}
-  .cursor-companion.hot svg{filter:drop-shadow(0 2px 5px rgba(0,0,0,.45)) drop-shadow(0 0 11px rgba(121,210,189,.95))}
-  .cursor-companion.flourish svg{animation:cc-hop .55s cubic-bezier(.2,.7,.3,1)}
+  .cursor-companion.hot .cc-symbol{filter:drop-shadow(0 2px 5px rgba(0,0,0,.45)) drop-shadow(0 0 11px rgba(121,210,189,.95))}
+  .cursor-companion.flourish .cc-symbol{animation:cc-hop .55s cubic-bezier(.2,.7,.3,1)}
   @keyframes cc-hop{
     0%{transform:translateY(0) rotate(0) scale(1)}
     35%{transform:translateY(-7px) rotate(160deg) scale(1.18)}
