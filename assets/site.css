@@ -2061,3 +2061,91 @@ html.curtain-entry .cletter{animation:c-letter-out .3s cubic-bezier(.55,.06,.35,
 .curtain .brand-sym path,.curtain .brand-sym circle{fill:#fff!important}
 .curtain span{text-shadow:none!important}
 .curtain small{color:#fff!important}
+
+/* ===== curtain v5: glass shards, ONE teal =====
+   The glass animation returns in full: five diagonal shards sweep in and
+   peel back in reverse, facet lines and bright cut edges catch the light,
+   a sheen band crosses, glow, sparkles, burst and rings play around the
+   assembling symbol. But every shard sits on the exact same base colour,
+   #0A454B: there are no per-shard tints and no colour bands. The glass
+   read comes only from transparent white highlights over that one teal,
+   identical on every blade, plus the soft seam shadow between blades. */
+.c-shard,
+.c-shard:nth-child(1),.c-shard:nth-child(2),.c-shard:nth-child(3),
+.c-shard:nth-child(4),.c-shard:nth-child(5){
+  --c1:#0A454B;--c2:#0A454B;
+  background-color:#0A454B!important;
+  background-image:
+    linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 42%),
+    linear-gradient(102deg,rgba(255,255,255,.14),rgba(255,255,255,.03) 24%,rgba(255,255,255,0) 48%,rgba(255,255,255,0) 76%,rgba(255,255,255,.17) 96%,rgba(255,255,255,.03))!important;
+  filter:drop-shadow(10px 0 16px rgba(2,26,30,.35))!important}
+/* facet line + bright cut edge, restored */
+.c-shard::before,.c-shard::after{content:""!important;display:block!important}
+.c-shard::before{
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.28) 22%,rgba(255,255,255,.08) 74%,transparent)!important}
+.c-shard::after{
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.65) 18%,rgba(255,255,255,.22) 72%,transparent)!important}
+/* glow, sheen sweep, sparkles, burst and rings, restored in white light */
+.c-glow{display:block!important;
+  background:radial-gradient(circle at 50% 44%,rgba(255,255,255,.20),rgba(255,255,255,.06) 34%,transparent 58%)}
+.c-sheen{display:block!important;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.06) 32%,rgba(255,255,255,.26) 50%,rgba(255,255,255,.06) 68%,transparent)}
+.c-sparks{display:block!important}
+.c-sparks i{background:#fff;box-shadow:0 0 10px 2px rgba(255,255,255,.45)}
+.curtain .c-burst,.curtain .c-ring,.curtain .c-ring2{display:block!important}
+.curtain .c-burst{background:radial-gradient(circle,rgba(255,255,255,.55),rgba(255,255,255,.18) 42%,transparent 68%)}
+.curtain .c-ring{border-color:rgba(255,255,255,.7)}
+.curtain .c-ring2{border-color:rgba(255,255,255,.45)}
+.curtain .brand-sym{filter:drop-shadow(0 14px 34px rgba(2,26,30,.45)) drop-shadow(0 0 18px rgba(255,255,255,.28))!important}
+.curtain span{text-shadow:0 10px 40px rgba(2,26,30,.35)!important}
+.curtain small{color:rgba(255,255,255,.88)!important}
+/* reduced motion keeps the simple sweep: no glass overlays */
+@media(prefers-reduced-motion:reduce){
+  .c-glow,.c-sheen,.c-sparks,
+  .curtain .c-burst,.curtain .c-ring,.curtain .c-ring2{display:none!important}
+  .c-shard{filter:none!important}
+}
+
+/* ===== curtain v6: original start blue, ONE continuous gradient =====
+   Back to the colour the curtain had at the start: the deep blue-teal
+   gradient family #0B3B3E -> #078F95 -> #239D83 (the original 120deg
+   curtain gradient). It is painted once, sized to the whole viewport
+   (100vw x 100vh) and offset per shard by that shard's left edge, so
+   the five glass blades each carry their slice of a single sheet --
+   no per-shard tints, no five bands. When closed it reads as one
+   continuous gradient; the glass facet lines, bright cut edges, sheen
+   sweep, glow, sparkles, burst and rings stay, tinted back to the
+   original mint light. Shard sweep/peel motion is untouched. */
+.c-shard,
+.c-shard:nth-child(1),.c-shard:nth-child(2),.c-shard:nth-child(3),
+.c-shard:nth-child(4),.c-shard:nth-child(5){
+  --c1:#078F95;--c2:#0B3B3E;
+  background-color:#0B3B3E!important;
+  background-image:
+    linear-gradient(102deg,rgba(255,255,255,.16),rgba(255,255,255,.035) 24%,rgba(255,255,255,0) 46%,rgba(2,24,27,.16) 82%,rgba(255,255,255,.15) 96%,rgba(255,255,255,.02)),
+    linear-gradient(120deg,#0B3B3E,#078F95 65%,#239D83)!important;
+  background-size:100% 100%,100vw 100vh!important;
+  background-position:0 0,calc(8vw - var(--pi)*20vw) 6vh!important;
+  background-repeat:no-repeat!important;
+  filter:drop-shadow(12px 0 18px rgba(2,20,22,.28))!important}
+/* facet line + bright cut edge in the original mint light */
+.c-shard::before{
+  background:linear-gradient(180deg,transparent,rgba(220,255,244,.22) 22%,rgba(220,255,244,.07) 74%,transparent)!important}
+.c-shard::after{
+  background:linear-gradient(180deg,transparent,rgba(224,255,246,.58) 18%,rgba(224,255,246,.20) 72%,transparent)!important}
+/* glow, sheen, sparkles, burst and rings back to mint glass light */
+.c-glow{
+  background:radial-gradient(circle at 50% 44%,rgba(121,210,189,.34),rgba(121,210,189,.08) 34%,transparent 58%)}
+.c-sheen{
+  background:linear-gradient(100deg,transparent,rgba(217,246,236,.05) 32%,rgba(217,246,236,.20) 50%,rgba(217,246,236,.05) 68%,transparent)}
+.c-sparks i{background:#D8F7EA;box-shadow:0 0 10px 2px rgba(121,210,189,.55)}
+.curtain .c-burst{background:radial-gradient(circle,rgba(190,246,226,.85),rgba(121,210,189,.32) 42%,transparent 68%)}
+.curtain .c-ring{border-color:rgba(190,246,226,.75)}
+.curtain .c-ring2{border-color:rgba(121,210,189,.5)}
+.curtain .brand-sym{filter:drop-shadow(0 14px 34px rgba(3,18,20,.45)) drop-shadow(0 0 18px rgba(121,210,189,.35))!important}
+.curtain small{color:#CDEEE2!important}
+@media(prefers-reduced-motion:reduce){
+  .c-glow,.c-sheen,.c-sparks,
+  .curtain .c-burst,.curtain .c-ring,.curtain .c-ring2{display:none!important}
+  .c-shard{filter:none!important}
+}
